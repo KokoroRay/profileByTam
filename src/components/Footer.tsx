@@ -2,17 +2,19 @@ import { type MouseEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { SlidersHorizontal } from 'lucide-react';
 import { PROFILE } from '../data/profile';
+import { getSanzoPlate } from '../data/sanzoWada';
 import { useI18n } from '../hooks/useI18n';
 import { useTheme } from '../hooks/useTheme';
 import { usePreferences } from '../hooks/usePreferences';
 import { useViewTransitionNavigate } from '../hooks/useMotion';
 
 export function Footer() {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   const { theme, plate } = useTheme();
   const { openDrawer } = usePreferences();
   const { pathname } = useLocation();
   const navigate = useViewTransitionNavigate();
+  const activePlate = getSanzoPlate(plate);
 
   const onRoute = (e: MouseEvent<HTMLAnchorElement>, to: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -66,10 +68,9 @@ export function Footer() {
           <span>
             © 2026 {PROFILE.fullName}.{' '}
             {theme === 'sanzo-wada'
-              ? t({
-                  vi: `Bảng màu: Sanzo Wada Vol. 1 · Tổ hợp #${plate}.`,
-                  en: `Palette: Sanzo Wada Vol. 1 · Combination #${plate}.`,
-                })
+              ? lang === 'vi'
+                ? `Bối cảnh: ${activePlate.regionLabelVi} · Sanzo Wada Vol. 1 #${activePlate.combinationNumber}.`
+                : `Atmosphere: ${activePlate.regionLabelEn} · Sanzo Wada Vol. 1 #${activePlate.combinationNumber}.`
               : t({
                   vi: 'Trường phái: Bad Apple!! Monochrome Optical Illusion.',
                   en: 'World: Bad Apple!! Monochrome Optical Illusion.',

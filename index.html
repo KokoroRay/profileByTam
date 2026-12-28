@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="vi" data-theme="sanzo-wada" data-plate="155" data-opening="true">
+<html lang="vi" data-theme="sanzo-wada" data-plate="mediterranean" data-opening="true">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#051230" />
+    <meta name="theme-color" content="#eef3f3" />
     <meta
       name="description"
       content="Nguyễn Minh Tâm (Ray / KokoroRay) — Backend & DevOps / Cloud Engineer. AWS Certified Developer – Associate. Hybrid-cloud K3s, microservices, and resilient web systems."
@@ -26,14 +26,17 @@
         z-index: 9999;
         display: grid;
         place-items: center;
-        background: #051230;
+        background: #eaf3fb;
         transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), visibility 280ms;
       }
       html[data-theme="bad-apple"] #opening-veil {
         background: #000000;
       }
-      html[data-theme="sanzo-wada"][data-plate="241"] #opening-veil {
-        background: #f8f2d8;
+      html[data-theme="sanzo-wada"][data-plate="216"] #opening-veil {
+        background: #111314;
+      }
+      html[data-theme="sanzo-wada"][data-plate="190"] #opening-veil {
+        background: #f4efe2;
       }
       html[data-opening="false"] #opening-veil {
         opacity: 0;
@@ -44,17 +47,17 @@
         width: 34px;
         height: 34px;
         border-radius: 50%;
-        border: 2px solid rgba(255, 255, 255, 0.14);
-        border-top-color: #eb5324;
+        border: 2px solid rgba(29, 100, 180, 0.2);
+        border-top-color: #1d64b4;
         animation: opening-spin 0.8s linear infinite;
       }
       html[data-theme="bad-apple"] .opening-ring {
         border-color: rgba(255, 255, 255, 0.2);
         border-top-color: #ffffff;
       }
-      html[data-theme="sanzo-wada"][data-plate="241"] .opening-ring {
-        border-color: rgba(34, 48, 52, 0.16);
-        border-top-color: #dd4027;
+      html[data-theme="sanzo-wada"][data-plate="216"] .opening-ring {
+        border-color: rgba(255, 255, 255, 0.14);
+        border-top-color: #eb5324;
       }
       @keyframes opening-spin {
         to {
@@ -74,12 +77,12 @@
       (function () {
         try {
           var theme = localStorage.getItem('pbt_theme');
-          var plate = localStorage.getItem('pbt_plate');
+          var plate = localStorage.getItem('pbt_plate_v3');
           var lang = localStorage.getItem('pbt_lang');
           if (theme === 'bad-apple' || theme === 'sanzo-wada') {
             document.documentElement.dataset.theme = theme;
           }
-          if (plate && ['155', '211', '139', '232', '241', '340'].indexOf(plate) !== -1) {
+          if (plate && ['mediterranean', 'alpine', '190', '216'].indexOf(plate) !== -1) {
             document.documentElement.dataset.plate = plate;
           }
           if (lang === 'en' || lang === 'vi') {

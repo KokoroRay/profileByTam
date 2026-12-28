@@ -31,26 +31,26 @@ export function SanzoSpecimenLab() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
-      {/* Part 1: Sanzo Wada Vol. 1 Interactive Plate Specimen */}
+      {/* Part 1: Atmospheric Regions & Sanzo Wada Vol. 1 Specimen */}
       <div>
         <div className="section-head">
           <div>
             <h3>
               {t({
-                vi: 'Trường phái 1 — A Dictionary of Color Combinations Vol. 1 (Sanzo Wada)',
-                en: 'World 1 — A Dictionary of Color Combinations Vol. 1 (Sanzo Wada)',
+                vi: 'Trường phái 1 — Vùng đất Bối cảnh × Sanzo Wada Vol. 1',
+                en: 'World 1 — Atmospheric Regions × Sanzo Wada Vol. 1',
               })}
             </h3>
             <p className="section-desc">
               {t({
-                vi: 'Bấm vào bất kỳ thẻ mẫu nào trong 6 tổ hợp xác thực trích từ bộ 159 màu / 348 tổ hợp (1933–1934) để áp dụng ngay lên toàn bộ website.',
-                en: 'Click any of these 6 verified combinations from Sanzo Wada’s 159-color / 348-combination classic (1933–1934) to apply it live across the site.',
+                vi: 'Chọn vùng đất yêu thích (Địa Trung Hải, Núi Tuyết Lạnh Giá, Giấy Kyoto hoặc Đêm Sumi) — toàn bộ nền mờ phong cảnh, ánh sáng và bộ màu Sanzo Wada Vol. 1 sẽ chuyển đổi đồng bộ.',
+                en: 'Select a region (Mediterranean Coast, Alpine Snow, Kyoto Paper, or Sumi Night) to transition the blurred scenic atmosphere and Sanzo Wada Vol. 1 pigments together.',
               })}
             </p>
           </div>
         </div>
 
-        <div className="specimen-grid">
+        <div className="specimen-grid specimen-grid-2">
           {SANZO_PLATES.map((item) => {
             const isActive = theme === 'sanzo-wada' && plate === item.id;
             return (
@@ -62,12 +62,23 @@ export function SanzoSpecimenLab() {
                 aria-pressed={isActive}
                 onClick={(e) => setPlate(item.id, pickOrigin(e))}
               >
+                {item.backdropSrc && (
+                  <img
+                    src={item.backdropSrc}
+                    alt={lang === 'vi' ? item.regionLabelVi : item.regionLabelEn}
+                    width={480}
+                    height={140}
+                    loading="lazy"
+                    className="specimen-photo-preview"
+                  />
+                )}
+
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', width: '100%' }}>
-                  <span className="mono" style={{ fontSize: '0.86rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                    Plate No. {item.combinationNumber}
+                  <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.02rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                    {lang === 'vi' ? item.regionLabelVi : item.regionLabelEn}
                   </span>
                   <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
-                    {item.colorCount} {t({ vi: 'màu', en: 'colors' })} · {item.mode === 'light' ? 'Light' : 'Dark'}
+                    Vol. 1 #{item.combinationNumber} · {item.mode === 'light' ? 'Day' : 'Night'}
                   </span>
                 </div>
 
@@ -77,7 +88,7 @@ export function SanzoSpecimenLab() {
                   ))}
                 </div>
 
-                <p style={{ fontSize: '0.84rem', lineHeight: 1.5 }}>
+                <p style={{ fontSize: '0.84rem', lineHeight: 1.55 }}>
                   {lang === 'vi' ? item.noteVi : item.noteEn}
                 </p>
 

@@ -1,4 +1,6 @@
-export type SanzoPlateId = '155' | '211' | '139' | '232' | '241' | '340';
+import { assetUrl } from '../lib/assetUrl';
+
+export type SanzoPlateId = 'mediterranean' | 'alpine' | '190' | '216';
 
 export interface SanzoSwatch {
   name: string;
@@ -13,247 +15,189 @@ export interface SanzoPlate {
   combinationNumber: number;
   colorCount: 3 | 4;
   mode: 'dark' | 'light';
+  regionLabelVi: string;
+  regionLabelEn: string;
   titleVi: string;
   titleEn: string;
   noteVi: string;
   noteEn: string;
   themeColor: string;
+  /** Optional real atmospheric landscape photo for blurred backdrop & region medallion */
+  backdropSrc?: string;
   swatches: SanzoSwatch[];
 }
 
 /**
- * Verified combinations from:
- * Sanzo Wada — "A Dictionary of Color Combinations Vol. 1"
- * (Haishoku Sōkan, 1933–1934, Seigensha Art Publishing — 159 colors, 348 combinations).
+ * Curated Atmospheric Regions harmonized with Sanzo Wada's
+ * "A Dictionary of Color Combinations Vol. 1" (1933–1934, Seigensha).
+ * Zero flat corporate blues — every pigment derives from coastal, glacial, or print materials.
  */
 export const SANZO_PLATES: SanzoPlate[] = [
   {
-    id: '155',
-    combinationNumber: 155,
-    colorCount: 3,
-    mode: 'dark',
-    titleVi: 'Tổ hợp #155 — Mặc định',
-    titleEn: 'Combination #155 — Default',
+    id: 'mediterranean',
+    combinationNumber: 131,
+    colorCount: 4,
+    mode: 'light',
+    regionLabelVi: 'Địa Trung Hải',
+    regionLabelEn: 'Mediterranean',
+    titleVi: 'Địa Trung Hải · Sanzo Wada #131',
+    titleEn: 'Mediterranean Coast · Sanzo Wada #131',
     noteVi:
-      'Chàm sâu đối trọng với Đỏ Hoàng Thạch và Xanh Khoáng Benzol — chiều sâu kỹ thuật chuẩn mực cho giao diện dữ liệu.',
+      'Xanh biển Aegean trong trẻo (#1D7486), vòm đá vôi nắng ấm (#F6F3EC) và điểm nhấn đất nung Terracotta tiết chế (#BF5A34) kèm ảnh bờ biển mờ chiều sâu.',
     noteEn:
-      'Deep Indigo anchored against mineral Jasper Red and Benzol Green — poised contrast built for technical storytelling.',
-    themeColor: '#051230',
+      'Sunlit Aegean sea blue (#1D7486), warm whitewashed limestone (#F6F3EC), and restrained terracotta clay (#BF5A34) backed by a softly blurred coastal horizon.',
+    themeColor: '#EEF3F3',
+    backdropSrc: assetUrl('assets/regions/mediterranean.jpg'),
     swatches: [
       {
-        name: 'Deep Indigo',
-        jpName: '濃藍',
-        hex: '#051230',
-        roleVi: 'Nền chủ đạo (Ground)',
-        roleEn: 'Dominant Ground',
+        name: 'Aegean Peacock',
+        jpName: '浅葱青',
+        hex: '#1D7486',
+        roleVi: 'Sắc biển Địa Trung Hải',
+        roleEn: 'Aegean Sea Cerulean',
+      },
+      {
+        name: 'Coastal Sky',
+        jpName: '空色',
+        hex: '#8EBAD2',
+        roleVi: 'Ánh trời sáng dịu',
+        roleEn: 'Sunlit Coastal Sky',
+      },
+      {
+        name: 'Warm Limestone',
+        jpName: '石灰白',
+        hex: '#F6F3EC',
+        roleVi: 'Bề mặt đá vôi ấm',
+        roleEn: 'Whitewashed Limestone',
+      },
+      {
+        name: 'Terracotta Clay',
+        jpName: '英国赤',
+        hex: '#BF5A34',
+        roleVi: '10% điểm nhấn ấm',
+        roleEn: '10% Terracotta Accent',
+      },
+    ],
+  },
+  {
+    id: 'alpine',
+    combinationNumber: 139,
+    colorCount: 4,
+    mode: 'light',
+    regionLabelVi: 'Núi Tuyết',
+    regionLabelEn: 'Alpine Snow',
+    titleVi: 'Núi Tuyết Lạnh Giá · Sanzo Wada #139',
+    titleEn: 'Alpine Snow Peak · Sanzo Wada #139',
+    noteVi:
+      'Bầu trời băng hà trong vắt (#386F90), tuyết trắng tinh khiết (#F3F7FB), bóng núi xanh sương (#9BBBD0) và nét nhấn đồng băng tiết chế.',
+    noteEn:
+      'Crystalline winter glacier sky (#386F90), crisp sunlit snowfield (#F3F7FB), cool alpine ridge mist (#9BBBD0), and restrained frosted bronze accents.',
+    themeColor: '#EFF5FA',
+    backdropSrc: assetUrl('assets/regions/alpine-snow.jpg'),
+    swatches: [
+      {
+        name: 'Glacial Sky',
+        jpName: '氷河青',
+        hex: '#386F90',
+        roleVi: 'Xanh băng hà chủ đạo',
+        roleEn: 'Dominant Glacial Blue',
+      },
+      {
+        name: 'Salvia Frost',
+        jpName: 'サルビア青',
+        hex: '#9BBBD0',
+        roleVi: 'Sương núi lạnh giá',
+        roleEn: 'Alpine Ridge Mist',
+      },
+      {
+        name: 'Fresh Snow',
+        jpName: '雪白',
+        hex: '#F3F7FB',
+        roleVi: 'Mặt tuyết sáng sạch',
+        roleEn: 'Crisp Snowfield',
+      },
+      {
+        name: 'Pine Slate',
+        jpName: '濃藍灰',
+        hex: '#132B3D',
+        roleVi: 'Mực chữ chiều sâu',
+        roleEn: 'Deep Pine-Slate Ink',
+      },
+    ],
+  },
+  {
+    id: '190',
+    combinationNumber: 190,
+    colorCount: 3,
+    mode: 'light',
+    regionLabelVi: 'Giấy Kyoto',
+    regionLabelEn: 'Kyoto Paper',
+    titleVi: 'Giấy Ngà Nhật Bản · Sanzo Wada #190',
+    titleEn: 'Kyoto Ivory Paper · Sanzo Wada #190',
+    noteVi:
+      'Không ảnh nền — thuần chất giấy mỹ thuật Ivory Buff ấm cổ điển, chữ mực Đen Sumi và điểm nhấn Đỏ Gạch Anh quốc.',
+    noteEn:
+      'Pure print edition without photo backdrop: warm Ivory Buff paper ground, Sumi Black ink, and classic English Red focus.',
+    themeColor: '#F4EFE2',
+    swatches: [
+      {
+        name: 'Ivory Buff',
+        jpName: '象牙黄',
+        hex: '#EBD3A2',
+        roleVi: 'Tông giấy sáng',
+        roleEn: 'Warm Paper Ground',
+      },
+      {
+        name: 'English Red',
+        jpName: '英国赤',
+        hex: '#D96629',
+        roleVi: 'Màu nhấn chính',
+        roleEn: 'Primary Accent',
+      },
+      {
+        name: 'Black',
+        jpName: '黒',
+        hex: '#111314',
+        roleVi: 'Mực chữ & kết cấu',
+        roleEn: 'Ink & Structure',
+      },
+    ],
+  },
+  {
+    id: '216',
+    combinationNumber: 216,
+    colorCount: 3,
+    mode: 'dark',
+    regionLabelVi: 'Đêm Sumi',
+    regionLabelEn: 'Sumi Night',
+    titleVi: 'Đêm Than Mực · Sanzo Wada #216',
+    titleEn: 'Sumi Charcoal Night · Sanzo Wada #216',
+    noteVi:
+      'Tùy chọn chế độ tối trung tính: nền than chì #111314, Đỏ Hoàng Thạch sắc nét và Xanh Lá Khoáng dịu mắt.',
+    noteEn:
+      'Optional dark-mode plate: neutral Sumi charcoal #111314 balanced with Jasper Red and mineral Green.',
+    themeColor: '#111314',
+    swatches: [
+      {
+        name: 'Black',
+        jpName: '黒',
+        hex: '#111314',
+        roleVi: 'Nền than mực',
+        roleEn: 'Neutral Charcoal Ground',
       },
       {
         name: 'Jasper Red',
         jpName: '碧玉赤',
         hex: '#EB5324',
-        roleVi: 'Màu nhấn chính (Primary Accent)',
+        roleVi: 'Màu nhấn chính',
         roleEn: 'Primary Accent',
       },
       {
-        name: 'Benzol Green',
-        jpName: 'ベンゾール緑',
-        hex: '#00978D',
-        roleVi: 'Màu nhấn thứ cấp (Telemetry)',
+        name: 'Green',
+        jpName: '緑',
+        hex: '#489B6E',
+        roleVi: 'Màu nhấn thứ cấp',
         roleEn: 'Secondary Telemetry',
-      },
-    ],
-  },
-  {
-    id: '211',
-    combinationNumber: 211,
-    colorCount: 3,
-    mode: 'dark',
-    titleVi: 'Tổ hợp #211 — Ấm áp & Kiến trúc',
-    titleEn: 'Combination #211 — Warm Architecture',
-    noteVi:
-      'Cam Mơ ấm kết hợp Vàng Ô-liu trên nền Chàm Sâu, dịu mắt nhưng giàu sắc thái ấn phẩm in ấn.',
-    noteEn:
-      'Apricot Orange and Olive Yellow balanced over Deep Indigo for a warm, print-inspired architectural tone.',
-    themeColor: '#051230',
-    swatches: [
-      {
-        name: 'Deep Indigo',
-        jpName: '濃藍',
-        hex: '#051230',
-        roleVi: 'Nền chủ đạo (Ground)',
-        roleEn: 'Dominant Ground',
-      },
-      {
-        name: 'Apricot Orange',
-        jpName: '杏色',
-        hex: '#F68C50',
-        roleVi: 'Màu nhấn chính (Primary Accent)',
-        roleEn: 'Primary Accent',
-      },
-      {
-        name: 'Olive Yellow',
-        jpName: 'オリーブ黄',
-        hex: '#A6A159',
-        roleVi: 'Màu nhấn thứ cấp (Secondary)',
-        roleEn: 'Secondary Accent',
-      },
-    ],
-  },
-  {
-    id: '139',
-    combinationNumber: 139,
-    colorCount: 3,
-    mode: 'dark',
-    titleVi: 'Tổ hợp #139 — Trầm tĩnh & Dữ liệu',
-    titleEn: 'Combination #139 — Mineral Calm',
-    noteVi:
-      'Ba sắc độ lạnh hòa hợp giữa Chàm Sâu, Lam Xô Thơm và Xám Trung Tính — tối ưu tập trung đọc biểu đồ dày.',
-    noteEn:
-      'Cool mineral triad of Deep Indigo, Salvia Blue, and Neutral Gray tuned for dense analytical reading.',
-    themeColor: '#051230',
-    swatches: [
-      {
-        name: 'Deep Indigo',
-        jpName: '濃藍',
-        hex: '#051230',
-        roleVi: 'Nền chủ đạo (Ground)',
-        roleEn: 'Dominant Ground',
-      },
-      {
-        name: 'Salvia Blue',
-        jpName: 'サルビア青',
-        hex: '#97ACC8',
-        roleVi: 'Màu nhấn chính (Primary Accent)',
-        roleEn: 'Primary Accent',
-      },
-      {
-        name: 'Neutral Gray',
-        jpName: 'ニュートラル灰',
-        hex: '#A2B0AD',
-        roleVi: 'Màu nhấn thứ cấp (Secondary)',
-        roleEn: 'Secondary Accent',
-      },
-    ],
-  },
-  {
-    id: '232',
-    combinationNumber: 232,
-    colorCount: 3,
-    mode: 'dark',
-    titleVi: 'Tổ hợp #232 — Ấn phẩm Editorial',
-    titleEn: 'Combination #232 — Editorial Crimson',
-    noteVi:
-      'Đỏ Yên Chi sắc sảo cùng Quế Hồng dịu mắt trên nền Chàm Sâu, đậm chất bìa tạp chí thiết kế Nhật Bản.',
-    noteEn:
-      'Vivid Carmine paired with warm Pinkish Cinnamon over Deep Indigo — unmistakable Shōwa editorial poise.',
-    themeColor: '#051230',
-    swatches: [
-      {
-        name: 'Deep Indigo',
-        jpName: '濃藍',
-        hex: '#051230',
-        roleVi: 'Nền chủ đạo (Ground)',
-        roleEn: 'Dominant Ground',
-      },
-      {
-        name: 'Carmine',
-        jpName: '洋紅',
-        hex: '#CC1236',
-        roleVi: 'Màu nhấn chính (Primary Accent)',
-        roleEn: 'Primary Accent',
-      },
-      {
-        name: 'Pinkish Cinnamon',
-        jpName: '肉桂桃',
-        hex: '#EEB480',
-        roleVi: 'Màu nhấn thứ cấp (Secondary)',
-        roleEn: 'Secondary Accent',
-      },
-    ],
-  },
-  {
-    id: '241',
-    combinationNumber: 241,
-    colorCount: 4,
-    mode: 'light',
-    titleVi: 'Tổ hợp #241 — Nền giấy sáng Shōwa',
-    titleEn: 'Combination #241 — Shōwa Light Paper',
-    noteVi:
-      'Tổ hợp 4 màu kinh điển trên nền Vàng Chanh Nhạt, chữ Lam Medici Đậm và điểm nhấn Đỏ Cam rực rỡ như trang in Vol. 1.',
-    noteEn:
-      'Classic 4-color light paper plate: Pale Lemon Yellow ground, Dark Medici Blue ink, Isabella tone, and Red Orange focus.',
-    themeColor: '#F5EECA',
-    swatches: [
-      {
-        name: 'Pale Lemon Yellow',
-        jpName: '淡檸檬黄',
-        hex: '#FFEFAE',
-        roleVi: 'Tông giấy sáng (Paper Ground)',
-        roleEn: 'Light Paper Ground',
-      },
-      {
-        name: 'Dark Medici Blue',
-        jpName: '暗メディチ青',
-        hex: '#547076',
-        roleVi: 'Màu mực & kết cấu (Ink & Structure)',
-        roleEn: 'Ink & Structure',
-      },
-      {
-        name: 'Red Orange',
-        jpName: '朱色',
-        hex: '#DD4027',
-        roleVi: 'Màu nhấn chính (Primary Accent)',
-        roleEn: 'Primary Accent',
-      },
-      {
-        name: 'Isabella Color',
-        jpName: 'イザベラ色',
-        hex: '#C5A56E',
-        roleVi: 'Màu phụ trợ (Warm Rule)',
-        roleEn: 'Warm Secondary',
-      },
-    ],
-  },
-  {
-    id: '340',
-    combinationNumber: 340,
-    colorCount: 4,
-    mode: 'dark',
-    titleVi: 'Tổ hợp #340 — Đen Mực & Đỏ Đào',
-    titleEn: 'Combination #340 — Sumi Ink & Peach Red',
-    noteVi:
-      'Cầu nối mạnh mẽ giữa Sanzo Wada Vol. 1 và Bad Apple: Đen thuần kết hợp Đỏ Đào, Xanh Biển và Xám Trung Tính.',
-    noteEn:
-      'High-contrast bridge toward monochrome: pure Black ink energized by Peach Red, Sea Green, and Neutral Gray.',
-    themeColor: '#000000',
-    swatches: [
-      {
-        name: 'Black',
-        jpName: '黒',
-        hex: '#000000',
-        roleVi: 'Nền đen mực (Sumi Ground)',
-        roleEn: 'Pure Ink Ground',
-      },
-      {
-        name: 'Peach Red',
-        jpName: '桃赤',
-        hex: '#F15A30',
-        roleVi: 'Màu nhấn chính (Primary Accent)',
-        roleEn: 'Primary Accent',
-      },
-      {
-        name: 'Sea Green',
-        jpName: '海緑',
-        hex: '#00B49B',
-        roleVi: 'Màu nhấn thứ cấp (Secondary)',
-        roleEn: 'Secondary Accent',
-      },
-      {
-        name: 'Neutral Gray',
-        jpName: 'ニュートラル灰',
-        hex: '#A2B0AD',
-        roleVi: 'Tông trung tính (Structure)',
-        roleEn: 'Neutral Structure',
       },
     ],
   },

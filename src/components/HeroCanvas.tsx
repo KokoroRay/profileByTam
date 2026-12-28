@@ -20,41 +20,79 @@ interface Particle {
   vy: number;
   life: number;
   token: string;
-  useSecondary: boolean;
+  useWarm: boolean;
+}
+
+interface GlyphPoint {
+  col: number;
+  row: number;
+  group: 'primary' | 'secondary' | 'colon';
+}
+
+interface AnimatedTile {
+  x: number;
+  y: number;
+  alpha: number;
+  arcSign: number;
+  arcAmp: number;
 }
 
 const TELEMETRY_TOKENS = ['K3S', 'AWS', 'ECS', 'GO', '.NET', 'KAFKA', 'SQS', 'PG16', 'DVA', 'LXC', 'CDN', 'S3'];
 
-// Crisp 5-row bitmap matrix for "RAY 26" used in Sanzo Wada Telemetry Canvas
+// Crisp 5-row bitmap glyphs for both "RAY 26" and live "HH:MM:SS" clock
 const GLYPH_MAP: Record<string, string[]> = {
   R: ['11110', '10001', '11110', '10010', '10001'],
   A: ['01110', '10001', '11111', '10001', '10001'],
   Y: ['10001', '01010', '00100', '00100', '00100'],
   ' ': ['00', '00', '00', '00', '00'],
-  '2': ['11110', '00001', '01110', '10000', '11111'],
-  '6': ['01111', '10000', '11110', '10001', '01110'],
+  ':': ['0', '1', '0', '1', '0'],
+  '0': ['1111', '1001', '1001', '1001', '1111'],
+  '1': ['0110', '0010', '0010', '0010', '0111'],
+  '2': ['1111', '0001', '1111', '1000', '1111'],
+  '3': ['1111', '0001', '0111', '0001', '1111'],
+  '4': ['1001', '1001', '1111', '0001', '0001'],
+  '5': ['1111', '1000', '1111', '0001', '1111'],
+  '6': ['1111', '1000', '1111', '1001', '1111'],
+  '7': ['1111', '0001', '0010', '0100', '0100'],
+  '8': ['1111', '1001', '1111', '1001', '1111'],
+  '9': ['1111', '1001', '1111', '0001', '1111'],
 };
 
-function buildGlyphPoints(text: string): Array<{ col: number; row: number }> {
-  const pts: Array<{ col: number; row: number }> = [];
+function buildGlyphLayout(text: string): { points: GlyphPoint[]; totalCols: number } {
+  const points: GlyphPoint[] = [];
   let cursor = 0;
-  for (const ch of text) {
+
+  for (let charIdx = 0; charIdx < text.length; charIdx++) {
+    const ch = text[charIdx];
     const grid = GLYPH_MAP[ch] ?? GLYPH_MAP[' '];
+    const widthCols = grid[0]?.length ?? 2;
+
     for (let r = 0; r < grid.length; r++) {
-      for (let c = 0; c < grid[r].length; c++) {
+      for (let c = 0; c < widthCols; c++) {
         if (grid[r][c] === '1') {
-          pts.push({ col: cursor + c, row: r });
+          let group: GlyphPoint['group'] = 'primary';
+          if (ch === ':') group = 'colon';
+          else if (text.includes(':') ? charIdx >= 6 : charIdx >= 4) group = 'secondary';
+          points.push({ col: cursor + c, row: r, group });
         }
       }
     }
-    cursor += (grid[0]?.length ?? 2) + 1;
+    cursor += widthCols + 1;
   }
-  return pts;
+
+  return { points, totalCols: Math.max(1, cursor - 1) };
 }
 
-const GLYPH_POINTS = buildGlyphPoints('RAY 26');
-const TOTAL_COLS = 31;
+function formatClock(date: Date): string {
+  const hh = String(date.getHours()).padStart(2, '0');
+  const mm = String(date.getMinutes()).padStart(2, '0');
+  const ss = String(date.getSeconds()).padStart(2, '0');
+  return `${hh}:${mm}:${ss}`;
+}
+
+const RAY_LAYOUT = buildGlyphLayout('RAY 26');
 const TOTAL_ROWS = 5;
+const TILE_POOL_SIZE = 104;
 
 export function HeroCanvas() {
   const { theme, plate } = useTheme();
@@ -62,11 +100,60 @@ export function HeroCanvas() {
   const reduced = useReducedMotion();
   const stageRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
   const [paused, setPaused] = useState(false);
+  // Continuous morph dial: 0 = "RAY 26" identity, 1 = live "HH:MM:SS" clock
+  const [morphSlider, setMorphSlider] = useState(0);
+  const [clockLabel, setClockLabel] = useState(() => formatClock(new Date()));
+
+  const targetMorphRef = useRef(0);
+  const currentMorphRef = useRef(0);
+  const draggingRef = useRef(false);
 
   const pointerRef = useRef({ x: -999, y: -999, active: false });
   const ripplesRef = useRef<Ripple[]>([]);
   const particlesRef = useRef<Particle[]>([]);
+  const clockLayoutRef = useRef(buildGlyphLayout(formatClock(new Date())));
+  const lastSecRef = useRef(new Date().getSeconds());
+
+  // Persistent tile pool for fluid physics morphing between RAY 26 and HH:MM:SS
+  const tilePoolRef = useRef<AnimatedTile[]>(
+    Array.from({ length: TILE_POOL_SIZE }, (_, i) => ({
+      x: 0,
+      y: 0,
+      alpha: 0,
+      arcSign: i % 2 === 0 ? 1 : -1,
+      arcAmp: 16 + ((i * 19) % 34),
+    })),
+  );
+
+  // Sync live HH:MM:SS clock label for accessible dial UI
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      const now = new Date();
+      const s = now.getSeconds();
+      if (s !== lastSecRef.current) {
+        lastSecRef.current = s;
+        const formatted = formatClock(now);
+        clockLayoutRef.current = buildGlyphLayout(formatted);
+        setClockLabel(formatted);
+      }
+    }, 200);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const snapToMode = (mode: 0 | 1) => {
+    targetMorphRef.current = mode;
+    setMorphSlider(mode * 100);
+    if (reduced) {
+      currentMorphRef.current = mode;
+    }
+  };
+
+  const toggleDisplayMode = () => {
+    const next: 0 | 1 = targetMorphRef.current >= 0.5 ? 0 : 1;
+    snapToMode(next);
+  };
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -77,23 +164,27 @@ export function HeroCanvas() {
     if (!ctx) return;
 
     let rafId = 0;
+    let resizeRaf = 0;
     let inView = true;
     let width = 800;
     let height = 380;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let initializedPositions = false;
 
     const readPalette = () => {
       const cs = getComputedStyle(document.documentElement);
       return {
-        bg: cs.getPropertyValue('--bg-elevated').trim() || '#0a1b42',
-        dot: cs.getPropertyValue('--canvas-dot').trim() || 'rgba(188,200,224,0.16)',
-        primary: cs.getPropertyValue('--canvas-primary').trim() || '#eb5324',
-        secondary: cs.getPropertyValue('--canvas-secondary').trim() || '#00978d',
-        text: cs.getPropertyValue('--canvas-text').trim() || '#f5f1e6',
+        bgTop: cs.getPropertyValue('--canvas-bg-top').trim() || 'rgba(15, 74, 92, 0.52)',
+        bgMid: cs.getPropertyValue('--canvas-bg-mid').trim() || 'rgba(29, 108, 128, 0.36)',
+        bgBottom: cs.getPropertyValue('--canvas-bg-bottom').trim() || 'rgba(14, 42, 52, 0.5)',
+        dot: cs.getPropertyValue('--canvas-dot').trim() || 'rgba(251,250,246,0.38)',
+        primary: cs.getPropertyValue('--canvas-primary').trim() || '#faf7f0',
+        secondary: cs.getPropertyValue('--canvas-secondary').trim() || '#b9e0dc',
+        warm: cs.getPropertyValue('--canvas-warm').trim() || '#e47145',
+        text: cs.getPropertyValue('--canvas-text').trim() || '#102d38',
       };
     };
 
-    let resizeRaf = 0;
     const resize = () => {
       const rect = stage.getBoundingClientRect();
       const nextW = Math.max(300, Math.round(rect.width));
@@ -127,26 +218,57 @@ export function HeroCanvas() {
     );
     io.observe(stage);
 
-    const drawSanzo = (timeSec: number) => {
+    const pointToScreen = (pt: GlyphPoint, totalCols: number) => {
+      const cell = Math.max(8, Math.min(24, Math.floor((width * 0.86) / totalCols)));
+      const gridW = totalCols * cell;
+      const gridH = TOTAL_ROWS * cell;
+      const startX = (width - gridW) / 2;
+      const startY = (height - gridH) / 2 - 14;
+      return {
+        x: startX + pt.col * cell + cell * 0.5,
+        y: startY + pt.row * cell + cell * 0.5,
+        cell,
+      };
+    };
+
+    const drawSanzo = (timeSec: number, m: number) => {
       const pal = readPalette();
+      const hasPhotoBackdrop = Boolean(getSanzoPlate(plate).backdropSrc);
       ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = pal.bg;
+      ctx.clearRect(0, 0, width, height);
+
+      // Scenic tinted gradient veil over real photo or solid plate background
+      const skyGrad = ctx.createLinearGradient(0, 0, width * 0.25, height);
+      skyGrad.addColorStop(0, pal.bgTop);
+      skyGrad.addColorStop(0.52, pal.bgMid);
+      skyGrad.addColorStop(1, pal.bgBottom);
+      ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, width, height);
 
-      // Subtle dotted telemetry grid
+      if (!hasPhotoBackdrop) {
+        ctx.save();
+        ctx.globalAlpha = 0.12;
+        ctx.fillStyle = pal.primary;
+        ctx.beginPath();
+        ctx.ellipse(width * 0.82, height * 0.18, width * 0.3, height * 0.42, -0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Subtle dotted telemetry field with pointer highlight
       const step = width < 520 ? 22 : 26;
       const ptr = pointerRef.current;
 
       for (let gx = step / 2; gx < width; gx += step) {
         for (let gy = step / 2; gy < height; gy += step) {
-          let r = 1.25;
+          let r = 1.2;
           let color = pal.dot;
           if (ptr.active) {
             const dist = Math.hypot(gx - ptr.x, gy - ptr.y);
             if (dist < 120) {
               const factor = 1 - dist / 120;
-              r = 1.25 + factor * 2.4;
-              color = factor > 0.55 ? pal.primary : pal.secondary;
+              r = 1.2 + factor * 2.3;
+              color = factor > 0.6 ? pal.warm : pal.primary;
             }
           }
           ctx.fillStyle = color;
@@ -156,64 +278,109 @@ export function HeroCanvas() {
         }
       }
 
-      // Compute responsive glyph matrix placement for "RAY 26"
-      const cell = Math.max(10, Math.min(26, Math.floor((width * 0.84) / TOTAL_COLS)));
-      const gridW = TOTAL_COLS * cell;
-      const gridH = TOTAL_ROWS * cell;
-      const startX = (width - gridW) / 2;
-      const startY = (height - gridH) / 2 - 14;
+      // Smooth parabolic tile morphing between "RAY 26" (m=0) and live "HH:MM:SS" (m=1)
+      const clockLayout = clockLayoutRef.current;
+      const rayPts = RAY_LAYOUT.points;
+      const clkPts = clockLayout.points;
+      const easeM = m * m * (3 - 2 * m);
+      const colonPulse = 0.55 + 0.45 * Math.sin(timeSec * Math.PI * 2);
+      const tiles = tilePoolRef.current;
 
-      ctx.font = `600 ${Math.max(8, Math.round(cell * 0.44))}px "JetBrains Mono", monospace`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+      const activeCount = Math.min(TILE_POOL_SIZE, Math.max(rayPts.length, clkPts.length));
 
-      GLYPH_POINTS.forEach((pt, idx) => {
-        let px = startX + pt.col * cell + cell * 0.5;
-        let py = startY + pt.row * cell + cell * 0.5;
+      for (let i = 0; i < activeCount; i++) {
+        const tile = tiles[i];
+        const hasRay = i < rayPts.length;
+        const hasClk = i < clkPts.length;
 
-        // Gentle telemetry wave breath
-        const wave = Math.sin(timeSec * 1.6 + pt.col * 0.35 + pt.row * 0.5);
-        py += reduced ? 0 : wave * 2.2;
+        const rPt = rayPts[i % rayPts.length];
+        const cPt = clkPts[i % clkPts.length];
 
-        // Pointer magnetic repulsion (like Cloudflare Radar pointer scatter)
+        const rScreen = pointToScreen(rPt, RAY_LAYOUT.totalCols);
+        const cScreen = pointToScreen(cPt, clockLayout.totalCols);
+
+        const arc = Math.sin(easeM * Math.PI) * tile.arcAmp * tile.arcSign;
+        let goalX = rScreen.x + (cScreen.x - rScreen.x) * easeM;
+        let goalY = rScreen.y + (cScreen.y - rScreen.y) * easeM + arc;
+
+        // Gentle breathing wave
+        if (!reduced) {
+          goalY += Math.sin(timeSec * 1.45 + i * 0.28) * 1.8;
+        }
+
+        // Pointer magnetic repulsion
         if (ptr.active) {
-          const dx = px - ptr.x;
-          const dy = py - ptr.y;
+          const dx = goalX - ptr.x;
+          const dy = goalY - ptr.y;
           const dist = Math.hypot(dx, dy);
-          if (dist < 110 && dist > 0.1) {
-            const push = (1 - dist / 110) * 18;
-            px += (dx / dist) * push;
-            py += (dy / dist) * push;
+          if (dist < 105 && dist > 0.1) {
+            const push = (1 - dist / 105) * 16;
+            goalX += (dx / dist) * push;
+            goalY += (dy / dist) * push;
           }
         }
 
-        const isSecondary = pt.col >= 19 || (idx + Math.floor(timeSec * 0.7)) % 7 === 0;
-        const size = cell * 0.74;
+        const targetAlpha =
+          hasRay && hasClk
+            ? 1
+            : hasRay
+              ? Math.max(0, 1 - easeM * 1.4)
+              : Math.max(0, (easeM - 0.15) * 1.25);
 
-        ctx.fillStyle = isSecondary ? pal.secondary : pal.primary;
+        if (!initializedPositions || reduced) {
+          tile.x = goalX;
+          tile.y = goalY;
+          tile.alpha = targetAlpha;
+        } else {
+          // Smooth per-second digit tick lerp + morph follow
+          tile.x += (goalX - tile.x) * 0.24;
+          tile.y += (goalY - tile.y) * 0.24;
+          tile.alpha += (targetAlpha - tile.alpha) * 0.22;
+        }
+
+        if (tile.alpha < 0.03) continue;
+
+        const cell = rScreen.cell + (cScreen.cell - rScreen.cell) * easeM;
+        const size = cell * 0.74;
+        const activeGroup = easeM >= 0.5 ? cPt.group : rPt.group;
+
+        const isColon = activeGroup === 'colon' && easeM > 0.55;
+        const isWarm = isColon || (!isColon && (i + Math.floor(timeSec * 0.5)) % 11 === 0);
+        const isSecondary = !isWarm && activeGroup === 'secondary';
+
+        ctx.globalAlpha = isColon ? tile.alpha * colonPulse : tile.alpha;
+        ctx.fillStyle = isWarm ? pal.warm : isSecondary ? pal.secondary : pal.primary;
         ctx.beginPath();
-        ctx.roundRect(px - size / 2, py - size / 2, size, size, 3);
+        ctx.roundRect(tile.x - size / 2, tile.y - size / 2, size, size, 3.2);
         ctx.fill();
 
-        if (cell >= 18) {
-          ctx.fillStyle = pal.bg;
-          const tok = TELEMETRY_TOKENS[(idx + Math.floor(timeSec * 0.4)) % TELEMETRY_TOKENS.length];
-          ctx.fillText(tok.slice(0, 2), px, py + 0.5);
+        if (cell >= 17 && !isColon) {
+          ctx.fillStyle = isWarm ? '#ffffff' : pal.text;
+          ctx.font = `600 ${Math.max(7.5, Math.round(cell * 0.42))}px "JetBrains Mono", monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const tok = TELEMETRY_TOKENS[(i + Math.floor(timeSec * 0.4)) % TELEMETRY_TOKENS.length];
+          ctx.fillText(tok.slice(0, 2), tile.x, tile.y + 0.5);
         }
-      });
+      }
+
+      initializedPositions = true;
+      ctx.globalAlpha = 1;
 
       // Click scatter particles
       const alive: Particle[] = [];
       for (const p of particlesRef.current) {
         p.x += p.vx;
         p.y += p.vy;
-        p.vx *= 0.96;
-        p.vy *= 0.96;
-        p.life -= 0.022;
+        p.vx *= 0.95;
+        p.vy *= 0.95;
+        p.life -= 0.024;
         if (p.life > 0) {
           ctx.globalAlpha = p.life;
-          ctx.fillStyle = p.useSecondary ? pal.secondary : pal.primary;
+          ctx.fillStyle = p.useWarm ? pal.warm : pal.primary;
           ctx.font = '600 10px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
           ctx.fillText(p.token, p.x, p.y);
           alive.push(p);
         }
@@ -222,15 +389,14 @@ export function HeroCanvas() {
       particlesRef.current = alive;
     };
 
-    const drawBadApple = (timeSec: number) => {
-      // Strict binary figure–ground monochrome optical illusion (#000000 / #FFFFFF)
+    const drawBadApple = (timeSec: number, m: number) => {
       ctx.globalCompositeOperation = 'source-over';
       ctx.fillStyle = '#000000';
       ctx.fillRect(0, 0, width, height);
 
       const tVal = reduced ? 0.6 : timeSec;
 
-      // 1. Undulating Bad Apple shadow-cinema wave field (top white silhouette)
+      // 1. Undulating Bad Apple shadow-cinema wave field
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
       ctx.moveTo(0, 0);
@@ -246,30 +412,35 @@ export function HeroCanvas() {
       ctx.closePath();
       ctx.fill();
 
-      // 2. Opposing sculptural yin-yang / crescent bands via 'difference' compositing
+      // 2. Opposing sculptural yin-yang discs & stripes via 'difference' compositing
       ctx.globalCompositeOperation = 'difference';
       ctx.fillStyle = '#ffffff';
 
       const cx = width * 0.5;
       const cy = height * 0.5;
       const baseR = Math.min(width, height) * 0.34;
-
-      // Orbiting twin figure-ground discs
       const orbitA = tVal * 0.55;
-      const ox1 = cx + Math.cos(orbitA) * (width * 0.22);
-      const oy1 = cy + Math.sin(orbitA * 1.3) * (height * 0.16);
-      const ox2 = cx - Math.cos(orbitA) * (width * 0.22);
-      const oy2 = cy - Math.sin(orbitA * 1.3) * (height * 0.16);
 
       ctx.beginPath();
-      ctx.arc(ox1, oy1, baseR * 0.72, 0, Math.PI * 2);
+      ctx.arc(
+        cx + Math.cos(orbitA) * (width * 0.22),
+        cy + Math.sin(orbitA * 1.3) * (height * 0.16),
+        baseR * 0.72,
+        0,
+        Math.PI * 2,
+      );
       ctx.fill();
 
       ctx.beginPath();
-      ctx.arc(ox2, oy2, baseR * 0.52, 0, Math.PI * 2);
+      ctx.arc(
+        cx - Math.cos(orbitA) * (width * 0.22),
+        cy - Math.sin(orbitA * 1.3) * (height * 0.16),
+        baseR * 0.52,
+        0,
+        Math.PI * 2,
+      );
       ctx.fill();
 
-      // Sculptural rotating optical stripe wedges (Op-Art interference)
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(tVal * 0.16);
@@ -279,15 +450,39 @@ export function HeroCanvas() {
       }
       ctx.restore();
 
-      // 3. Bold typographic silhouette "RAY · 2026" inverting seamlessly across black & white
-      const fontSize = Math.max(44, Math.min(112, Math.round(width * 0.125)));
-      ctx.font = `800 ${fontSize}px "Bricolage Grotesque", sans-serif`;
+      // 3. Optical Shutter Split between "RAY · 2026" (left) and live "HH:MM:SS" (right)
+      const splitX = width * (1 - m);
+      const fontSize = Math.max(44, Math.min(110, Math.round(width * 0.12)));
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = '#ffffff';
-      ctx.fillText('RAY · 2026', cx, cy - 6);
 
-      // 4. Interactive Pointer Inversion Aperture (flips black <-> white wherever cursor travels)
+      if (splitX > 2) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, splitX, height);
+        ctx.clip();
+        ctx.font = `800 ${fontSize}px "Bricolage Grotesque", sans-serif`;
+        ctx.fillText('RAY · 2026', cx, cy - 6);
+        ctx.restore();
+      }
+
+      if (splitX < width - 2) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(splitX, 0, width - splitX, height);
+        ctx.clip();
+        ctx.font = `700 ${Math.round(fontSize * 0.94)}px "JetBrains Mono", monospace`;
+        ctx.fillText(formatClock(new Date()), cx, cy - 6);
+        ctx.restore();
+      }
+
+      // Crisp optical shutter line while scrubbing between modes
+      if (m > 0.02 && m < 0.98) {
+        ctx.fillRect(splitX - 1.5, 0, 3, height);
+      }
+
+      // 4. Interactive Pointer Inversion Aperture
       const ptr = pointerRef.current;
       if (ptr.active) {
         ctx.beginPath();
@@ -322,10 +517,19 @@ export function HeroCanvas() {
 
     const renderFrame = (now: number) => {
       const sec = now * 0.001;
+      if (!draggingRef.current) {
+        const diff = targetMorphRef.current - currentMorphRef.current;
+        if (Math.abs(diff) < 0.002 || reduced) {
+          currentMorphRef.current = targetMorphRef.current;
+        } else {
+          currentMorphRef.current += diff * 0.11;
+        }
+      }
+
       if (theme === 'bad-apple') {
-        drawBadApple(sec);
+        drawBadApple(sec, currentMorphRef.current);
       } else {
-        drawSanzo(sec);
+        drawSanzo(sec, currentMorphRef.current);
       }
     };
 
@@ -353,7 +557,7 @@ export function HeroCanvas() {
       ro.disconnect();
       io.disconnect();
     };
-  }, [theme, plate, reduced, paused]);
+  }, [theme, plate, reduced, paused, morphSlider]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -368,18 +572,28 @@ export function HeroCanvas() {
     pointerRef.current.active = false;
   };
 
-  const handleClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
-    if (reduced) return;
+  const handleCanvasClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
+    // Clicking the stage fluidly morphs between RAY 26 and live HH:MM:SS + triggers impulse
+    toggleDisplayMode();
+
+    if (reduced) return;
+
     if (theme === 'bad-apple') {
-      ripplesRef.current.push({ x, y, r: 12, maxR: Math.max(rect.width, rect.height) * 0.55, alpha: 1 });
+      ripplesRef.current.push({
+        x,
+        y,
+        r: 12,
+        maxR: Math.max(rect.width, rect.height) * 0.55,
+        alpha: 1,
+      });
     } else {
       for (let i = 0; i < 10; i++) {
         const angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.4;
-        const speed = 1.6 + Math.random() * 2.6;
+        const speed = 1.6 + Math.random() * 2.5;
         particlesRef.current.push({
           x,
           y,
@@ -387,46 +601,101 @@ export function HeroCanvas() {
           vy: Math.sin(angle) * speed,
           life: 1,
           token: TELEMETRY_TOKENS[i % TELEMETRY_TOKENS.length],
-          useSecondary: i % 2 === 1,
+          useWarm: i % 3 === 0,
         });
       }
     }
   };
 
   const currentPlate = getSanzoPlate(plate);
+  const showScenicBg = theme === 'sanzo-wada' && Boolean(currentPlate.backdropSrc);
+  const isClockActive = morphSlider >= 50;
 
   return (
     <div ref={stageRef} className="hero-canvas-stage">
+      {showScenicBg && currentPlate.backdropSrc && (
+        <img
+          key={currentPlate.id}
+          src={currentPlate.backdropSrc}
+          alt=""
+          className="hero-backdrop-img"
+          aria-hidden="true"
+        />
+      )}
+
       <canvas
         ref={canvasRef}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        onClick={handleClick}
-        aria-label={
-          theme === 'bad-apple'
-            ? t({
-                vi: 'Khung hình ảo ảnh thị giác đen trắng tương tác theo con trỏ chuột',
-                en: 'Interactive monochrome figure-ground optical illusion canvas',
-              })
-            : t({
-                vi: 'Khung ma trận hạ tầng tương tác theo màu Sanzo Wada Vol. 1',
-                en: 'Interactive infrastructure telemetry matrix in Sanzo Wada Vol. 1 palette',
-              })
-        }
+        onClick={handleCanvasClick}
+        aria-label={t({
+          vi: 'Khung tương tác biến hình giữa RAY 26 và đồng hồ thời gian thực HH:MM:SS — nhấn vào khung hoặc kéo thanh khẩu độ để chuyển đổi',
+          en: 'Interactive canvas morphing between RAY 26 and live HH:MM:SS clock — click stage or drag aperture scrubber',
+        })}
       />
 
+      {/* Precision Aperture Morph Scrubber HUD (Drag to scrub mid-flight or click labels/canvas) */}
       <div className="hero-canvas-hud">
-        <span className="hero-canvas-pill">
-          {theme === 'bad-apple'
-            ? t({
-                vi: 'Bad Apple!! · Di chuột hoặc nhấn để đảo ngược âm–dương',
-                en: 'Bad Apple!! · Move or click to invert figure & ground',
-              })
-            : t({
-                vi: `Sanzo Wada Vol. 1 #${currentPlate.combinationNumber} · Di chuột hoặc nhấn để tương tác`,
-                en: `Sanzo Wada Vol. 1 #${currentPlate.combinationNumber} · Move or click to interact`,
-              })}
-        </span>
+        <div
+          className="morph-scrubber-dock"
+          role="group"
+          aria-label={t({
+            vi: 'Thanh trượt chuyển đổi RAY 26 và đồng hồ thời gian thực',
+            en: 'Morph scrubber between RAY 26 and live clock',
+          })}
+        >
+          <button
+            type="button"
+            className="morph-end-label"
+            data-active={!isClockActive ? 'true' : 'false'}
+            onClick={() => snapToMode(0)}
+          >
+            RAY 26
+          </button>
+
+          <input
+            type="range"
+            min={0}
+            max={100}
+            step={1}
+            value={morphSlider}
+            className="morph-range"
+            aria-label={t({
+              vi: 'Kéo để biến hình giữa RAY 26 và đồng hồ HH:MM:SS',
+              en: 'Scrub morph between RAY 26 and live HH:MM:SS clock',
+            })}
+            onPointerDown={() => {
+              draggingRef.current = true;
+            }}
+            onChange={(e) => {
+              const v = Number(e.target.value);
+              setMorphSlider(v);
+              const norm = v / 100;
+              currentMorphRef.current = norm;
+              targetMorphRef.current = norm;
+            }}
+            onPointerUp={(e) => {
+              draggingRef.current = false;
+              const v = Number(e.currentTarget.value);
+              // Snap gently if near ends, or let user freeze mid-flight anywhere in between
+              if (v < 18) snapToMode(0);
+              else if (v > 82) snapToMode(1);
+            }}
+            onKeyUp={(e) => {
+              const v = Number(e.currentTarget.value);
+              targetMorphRef.current = v / 100;
+            }}
+          />
+
+          <button
+            type="button"
+            className="morph-end-label tabular"
+            data-active={isClockActive ? 'true' : 'false'}
+            onClick={() => snapToMode(1)}
+          >
+            {clockLabel}
+          </button>
+        </div>
 
         {!reduced && (
           <button

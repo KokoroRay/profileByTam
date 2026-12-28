@@ -14,7 +14,7 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 const STORAGE_THEME = 'pbt_theme';
-const STORAGE_PLATE = 'pbt_plate';
+const STORAGE_PLATE = 'pbt_plate_v3';
 
 function readInitialTheme(): ThemeWorld {
   try {
@@ -29,13 +29,13 @@ function readInitialTheme(): ThemeWorld {
 function readInitialPlate(): SanzoPlateId {
   try {
     const saved = localStorage.getItem(STORAGE_PLATE);
-    if (saved && ['155', '211', '139', '232', '241', '340'].includes(saved)) {
+    if (saved && ['mediterranean', 'alpine', '190', '216'].includes(saved)) {
       return saved as SanzoPlateId;
     }
   } catch {
     // Ignore storage errors
   }
-  return '155';
+  return 'mediterranean';
 }
 
 function applyDomTheme(theme: ThemeWorld, plate: SanzoPlateId) {

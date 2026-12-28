@@ -4,6 +4,7 @@ import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { PreferencesDrawer } from './PreferencesDrawer';
 import { ScrollProgressButton } from './ScrollProgressButton';
+import { RegionBackdrop } from './RegionBackdrop';
 import { usePreferences } from '../hooks/usePreferences';
 import { useI18n } from '../hooks/useI18n';
 
@@ -18,6 +19,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return (
     <>
+      <RegionBackdrop />
       <a href="#main-content" className="skip-link">
         {t({ vi: 'Bỏ qua tới nội dung chính', en: 'Skip to main content' })}
       </a>

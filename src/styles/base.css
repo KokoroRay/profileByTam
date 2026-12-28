@@ -30,7 +30,7 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  background-color: var(--bg-base);
+  background-color: transparent;
   color: var(--text-primary);
   overflow-x: clip;
   caret-color: var(--accent-1);
@@ -170,6 +170,8 @@ svg {
 }
 
 .page-shell {
+  position: relative;
+  z-index: 1;
   padding-top: calc(var(--nav-height) + clamp(28px, 4vw, 52px));
   padding-bottom: clamp(64px, 8vw, 110px);
   min-height: calc(100dvh - 180px);
@@ -327,9 +329,11 @@ html[data-theme='bad-apple'] .btn-ghost:hover {
   color: var(--text-on-accent);
 }
 
-/* Clean Surface Panel (Single Elevation Rule: Border Only) */
+/* Clean Surface Panel (Single Elevation Rule: Border Only + Subtle Frosted Clarity) */
 .panel {
   background-color: var(--bg-elevated);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: var(--border-width) solid var(--border-subtle);
   border-radius: var(--radius-md);
   transition: border-color var(--dur-base) var(--ease-out),

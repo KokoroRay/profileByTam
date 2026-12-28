@@ -2,6 +2,36 @@
    LAYOUT & COMPONENT STYLES
    ============================================================================ */
 
+/* Ambient Blurred Scenic Region Backdrop (z-index: 0 behind z-index: 1 content) */
+.region-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--bg-base);
+  transition: background-color var(--dur-switch) var(--ease-switch);
+}
+
+.region-backdrop-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: blur(var(--backdrop-blur)) saturate(1.1);
+  transform: scale(1.08);
+  opacity: var(--backdrop-opacity);
+  transition: opacity var(--dur-in) var(--ease-out);
+}
+
+.region-backdrop-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-atmosphere);
+}
+
 /* Global Navbar */
 .site-nav {
   position: fixed;
@@ -11,7 +41,9 @@
   width: 100%;
   height: var(--nav-height);
   z-index: 400;
-  background-color: var(--bg-base);
+  background-color: var(--nav-bg, var(--bg-base));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: var(--border-width) solid var(--border-subtle);
   transition: background-color var(--dur-switch) var(--ease-switch),
     border-color var(--dur-base) var(--ease-out);
@@ -38,26 +70,91 @@
   flex-shrink: 0;
 }
 
-.brand-monogram {
-  width: 30px;
-  height: 30px;
-  border-radius: var(--radius-sm);
-  border: var(--border-width) solid var(--border-strong);
-  display: grid;
-  place-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  background-color: var(--accent-1);
-  color: var(--text-on-accent);
-  transition: background-color var(--dur-base) var(--ease-out),
-    color var(--dur-base) var(--ease-out);
+.brand-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  object-fit: cover;
+  object-position: center 14%;
+  flex-shrink: 0;
+  transition: filter var(--dur-slow) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
 }
 
-html[data-theme='bad-apple'] .brand-monogram {
+.brand-avatar[data-kind='region'] {
+  object-position: center;
+}
+
+html[data-theme='bad-apple'] .brand-avatar {
+  filter: grayscale(1) contrast(1.45);
+  border-color: #ffffff;
+}
+
+.region-pill-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+/* Unified World & Region Medallion Switcher in Navbar */
+.world-dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+}
+
+.world-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--dur-tab) var(--ease-tab),
+    color var(--dur-tab) var(--ease-tab),
+    border-color var(--dur-tab) var(--ease-tab),
+    padding var(--dur-tab) var(--ease-tab);
+}
+
+.world-dock-btn:hover {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.world-dock-btn[aria-pressed='true'] {
+  padding: 3px 10px 3px 4px;
+  background-color: var(--bg-surface);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+html[data-theme='bad-apple'] .world-dock-btn[aria-pressed='true'] {
   background-color: #ffffff;
   color: #000000;
   border-color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .world-dock-label {
+    display: none;
+  }
+  .world-dock-btn[aria-pressed='true'] {
+    padding: 3px;
+    border-color: var(--accent-1);
+  }
 }
 
 .nav-links {
@@ -249,9 +346,13 @@ html[data-theme='bad-apple'] .lang-switch:hover {
 
 /* Footer */
 .site-footer {
+  position: relative;
+  z-index: 1;
   border-top: var(--border-width) solid var(--border-subtle);
   padding-block: 36px 40px;
-  background-color: var(--bg-base);
+  background-color: var(--nav-bg, var(--bg-base));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .footer-grid {
@@ -513,18 +614,40 @@ html[data-theme='bad-apple'] .avatar-frame img {
   filter: grayscale(1) contrast(1.42) brightness(1.04);
 }
 
+.plate-option-photo {
+  width: 100%;
+  height: 52px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 1px solid var(--border-subtle);
+}
+
 /* Hero Canvas Container */
 .hero-canvas-stage {
   position: relative;
   width: 100%;
-  height: clamp(310px, 44vh, 420px);
+  height: clamp(320px, 45vh, 430px);
   border-radius: var(--radius-lg);
   border: var(--border-width) solid var(--border-subtle);
   overflow: hidden;
   background-color: var(--bg-elevated);
 }
 
+.hero-backdrop-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  filter: blur(2px) saturate(1.06);
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
 .hero-canvas-stage canvas {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
@@ -533,6 +656,7 @@ html[data-theme='bad-apple'] .avatar-frame img {
 
 .hero-canvas-hud {
   position: absolute;
+  z-index: 2;
   left: 16px;
   right: 16px;
   bottom: 14px;
@@ -549,13 +673,92 @@ html[data-theme='bad-apple'] .avatar-frame img {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 11px;
+  padding: 6px 12px;
   border-radius: var(--radius-pill);
   border: var(--border-width) solid var(--border-strong);
-  background-color: var(--bg-base);
+  background-color: var(--nav-bg, var(--bg-base));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--text-primary);
   font-family: var(--font-mono);
   font-size: 0.74rem;
+}
+
+/* Precision Aperture Morph Scrubber Dock (RAY 26 <-> Live HH:MM:SS) */
+.morph-scrubber-dock {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--border-strong);
+  background-color: var(--nav-bg, var(--bg-base));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--text-primary);
+}
+
+.morph-end-label {
+  border: none;
+  background: transparent;
+  padding: 2px 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.morph-end-label:hover,
+.morph-end-label[data-active='true'] {
+  color: var(--text-primary);
+}
+
+.morph-end-label[data-active='true'] {
+  color: var(--accent-1);
+}
+
+html[data-theme='bad-apple'] .morph-end-label[data-active='true'] {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.morph-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: clamp(82px, 12vw, 136px);
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+  cursor: ew-resize;
+}
+
+.morph-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-1);
+  border: 2px solid var(--bg-elevated);
+  cursor: grab;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.morph-range::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.18);
+}
+
+.morph-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-1);
+  border: 2px solid var(--bg-elevated);
+  cursor: grab;
 }
 
 /* Chapter Directory Cards (Home -> 5 Dedicated Routes) */
@@ -575,6 +778,8 @@ html[data-theme='bad-apple'] .avatar-frame img {
   border-radius: var(--radius-md);
   border: var(--border-width) solid var(--border-subtle);
   background-color: var(--bg-elevated);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   text-decoration: none;
   color: inherit;
   transition: border-color var(--dur-base) var(--ease-out),
@@ -679,7 +884,7 @@ html[data-theme='bad-apple'] .chapter-card:hover .chapter-mini-svg {
 }
 
 .arch-node[data-dim='true'] {
-  opacity: 0.18;
+  opacity: 0.34;
 }
 
 .arch-edge {
@@ -688,7 +893,7 @@ html[data-theme='bad-apple'] .chapter-card:hover .chapter-mini-svg {
 }
 
 .arch-edge[data-dim='true'] {
-  opacity: 0.14;
+  opacity: 0.24;
 }
 
 .arch-inspector {
@@ -707,6 +912,68 @@ html[data-theme='bad-apple'] .chapter-card:hover .chapter-mini-svg {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+}
+
+.specimen-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.specimen-photo-preview {
+  width: 100%;
+  height: 132px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  border: 1px solid var(--border-subtle);
+}
+
+.region-switcher-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.region-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px 6px 7px;
+  border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.region-chip-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-1);
+}
+
+.region-chip-btn[aria-pressed='true'] {
+  border-color: var(--accent-1);
+  background-color: var(--accent-1);
+  color: var(--text-on-accent);
+}
+
+.side-note-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 14%;
+  border: 1.5px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+html[data-theme='bad-apple'] .side-note-avatar {
+  filter: grayscale(1) contrast(1.45);
+  border-color: #ffffff;
 }
 
 @media (max-width: 900px) {

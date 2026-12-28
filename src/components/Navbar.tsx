@@ -3,8 +3,10 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useTheme } from '../hooks/useTheme';
 import { useI18n, type Bilingual } from '../hooks/useI18n';
+import { usePreferences } from '../hooks/usePreferences';
 import { useViewTransitionNavigate } from '../hooks/useMotion';
-import { getSanzoPlate } from '../data/sanzoWada';
+import { getSanzoPlate, SANZO_PLATES } from '../data/sanzoWada';
+import { assetUrl } from '../lib/assetUrl';
 
 interface NavRoute {
   to: string;
@@ -22,12 +24,14 @@ const NAV_ROUTES: NavRoute[] = [
 
 export function Navbar() {
   const { pathname } = useLocation();
-  const { theme, plate, toggleTheme } = useTheme();
+  const { theme, plate, setPlate, setThemeWorld } = useTheme();
   const { lang, toggleLang, t } = useI18n();
+  const { avatarMode, brandMarkMode } = usePreferences();
   const navigate = useViewTransitionNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const currentPlate = getSanzoPlate(plate);
+  const scenicRegions = SANZO_PLATES.filter((p) => Boolean(p.backdropSrc));
 
   useEffect(() => {
     setMenuOpen(false);
@@ -51,9 +55,9 @@ export function Navbar() {
     }
   };
 
-  const handleThemeToggle = (e: MouseEvent<HTMLButtonElement>) => {
+  const pickOrigin = (e: MouseEvent<HTMLButtonElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
   };
 
   const isActive = (to: string) => {
@@ -61,10 +65,15 @@ export function Navbar() {
     return pathname === to || pathname.startsWith(`${to}/`);
   };
 
-  const nextThemeLabel =
-    theme === 'sanzo-wada'
-      ? t({ vi: 'Chuyển sang trường phái Bad Apple (Đen–Trắng)', en: 'Switch to Bad Apple monochrome illusion theme' })
-      : t({ vi: `Chuyển sang Sanzo Wada Vol. 1 (#${plate})`, en: `Switch to Sanzo Wada Vol. 1 (#${plate}) theme` });
+  const userAvatarSrc =
+    avatarMode === 'elaina'
+      ? assetUrl('assets/avatar-elaina.png')
+      : assetUrl('assets/avatar-tam.jpg');
+
+  const brandThumbSrc =
+    brandMarkMode === 'region' && theme === 'sanzo-wada' && currentPlate.backdropSrc
+      ? currentPlate.backdropSrc
+      : userAvatarSrc;
 
   return (
     <>
@@ -74,11 +83,16 @@ export function Navbar() {
             to="/"
             className="brand-mark"
             onClick={(e) => handleLinkClick(e, '/')}
-            aria-label="Nguyễn Minh Tâm (Ray) — Home"
+            aria-label="Nguyễn Minh Tâm — Home"
           >
-            <span className="brand-monogram" translate="no" aria-hidden="true">
-              RAY
-            </span>
+            <img
+              src={brandThumbSrc}
+              alt=""
+              width={32}
+              height={32}
+              className="brand-avatar"
+              data-kind={brandMarkMode === 'region' && currentPlate.backdropSrc ? 'region' : 'portrait'}
+            />
             <span translate="no">Tam Nguyen</span>
           </Link>
 
@@ -97,29 +111,58 @@ export function Navbar() {
           </nav>
 
           <div className="nav-controls">
-            <button
-              type="button"
-              className="theme-switch"
-              onClick={handleThemeToggle}
-              aria-label={nextThemeLabel}
-              title={nextThemeLabel}
+            {/* Unified World & Region Medallion Switcher */}
+            <div
+              className="world-dock"
+              role="group"
+              aria-label={t({ vi: 'Chuyển vùng đất hoặc Bad Apple', en: 'Switch scenic region or Bad Apple' })}
             >
-              {theme === 'sanzo-wada' ? (
-                <span className="theme-swatch-preview" aria-hidden="true">
-                  {currentPlate.swatches.slice(0, 3).map((s) => (
-                    <span key={s.name} style={{ backgroundColor: s.hex }} />
-                  ))}
-                </span>
-              ) : (
+              {scenicRegions.map((reg) => {
+                const isSelected = theme === 'sanzo-wada' && plate === reg.id;
+                const label = lang === 'vi' ? reg.regionLabelVi : reg.regionLabelEn;
+                return (
+                  <button
+                    key={reg.id}
+                    type="button"
+                    className="world-dock-btn"
+                    aria-pressed={isSelected}
+                    aria-label={label}
+                    title={label}
+                    onClick={(e) => setPlate(reg.id, pickOrigin(e))}
+                  >
+                    {reg.backdropSrc && (
+                      <img
+                        src={reg.backdropSrc}
+                        alt=""
+                        width={22}
+                        height={22}
+                        className="region-pill-thumb"
+                      />
+                    )}
+                    {isSelected && <span className="world-dock-label">{label}</span>}
+                  </button>
+                );
+              })}
+
+              <button
+                type="button"
+                className="world-dock-btn"
+                aria-pressed={theme === 'bad-apple'}
+                aria-label="Bad Apple!!"
+                title="Bad Apple!! (Monochrome Illusion)"
+                onClick={(e) => setThemeWorld('bad-apple', pickOrigin(e))}
+              >
                 <span className="theme-swatch-preview" aria-hidden="true">
                   <span style={{ backgroundColor: '#000000' }} />
                   <span style={{ backgroundColor: '#ffffff' }} />
                 </span>
-              )}
-              <span className="theme-switch-label" translate="no">
-                {theme === 'sanzo-wada' ? `Vol. 1 #${plate}` : 'Bad Apple'}
-              </span>
-            </button>
+                {theme === 'bad-apple' && (
+                  <span className="world-dock-label" translate="no">
+                    Bad Apple
+                  </span>
+                )}
+              </button>
+            </div>
 
             <button
               type="button"

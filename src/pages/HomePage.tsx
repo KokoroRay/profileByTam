@@ -4,14 +4,15 @@ import { ArrowRight, ExternalLink } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { PROJECTS } from '../data/projects';
 import { useI18n } from '../hooks/useI18n';
-import { useTheme } from '../hooks/useTheme';
+import { usePreferences } from '../hooks/usePreferences';
 import { useRevealRef, useViewTransitionNavigate } from '../hooks/useMotion';
 import { HeroCanvas } from '../components/HeroCanvas';
 import { ChapterCards } from '../components/ChapterCards';
+import { assetUrl } from '../lib/assetUrl';
 
 export function HomePage() {
   const { t } = useI18n();
-  const { theme, toggleTheme } = useTheme();
+  const { avatarMode } = usePreferences();
   const navigate = useViewTransitionNavigate();
   const chaptersRef = useRevealRef<HTMLElement>();
   const spotlightRef = useRevealRef<HTMLElement>();
@@ -23,6 +24,10 @@ export function HomePage() {
   };
 
   const featuredProjects = PROJECTS.slice(0, 3);
+  const userAvatarSrc =
+    avatarMode === 'elaina'
+      ? assetUrl('assets/avatar-elaina.png')
+      : assetUrl('assets/avatar-tam.jpg');
 
   return (
     <div className="container">
@@ -50,27 +55,26 @@ export function HomePage() {
               >
                 <span>{t({ vi: 'Liên hệ công việc', en: 'Contact Me' })}</span>
               </Link>
-              <button
-                type="button"
-                className="btn btn-ghost"
-                onClick={(e) => {
-                  const r = e.currentTarget.getBoundingClientRect();
-                  toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
-                }}
-              >
-                {theme === 'sanzo-wada'
-                  ? t({ vi: 'Thử chế độ Bad Apple!!', en: 'Try Bad Apple!! Mode' })
-                  : t({ vi: 'Về bảng màu Sanzo Wada Vol. 1', en: 'Return to Sanzo Wada Vol. 1' })}
-              </button>
             </div>
           </div>
 
           <div className="home-side-note">
-            <div style={{ fontWeight: 700, fontFamily: 'var(--font-display)', fontSize: '1.02rem' }}>
-              {PROFILE.fullName} · {PROFILE.alias}
-            </div>
-            <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-              {t(PROFILE.role)}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <img
+                src={userAvatarSrc}
+                alt={t({ vi: 'Ảnh đại diện Nguyễn Minh Tâm', en: 'Portrait of Nguyen Minh Tam' })}
+                width={48}
+                height={48}
+                className="side-note-avatar"
+              />
+              <div>
+                <div style={{ fontWeight: 700, fontFamily: 'var(--font-display)', fontSize: '1.02rem' }}>
+                  {PROFILE.fullName} · {PROFILE.alias}
+                </div>
+                <div style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
+                  {t(PROFILE.role)}
+                </div>
+              </div>
             </div>
             <div className="mono" style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
               {t(PROFILE.location)}

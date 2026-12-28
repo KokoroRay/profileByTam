@@ -7,9 +7,17 @@ import { usePreferences } from '../hooks/usePreferences';
 import { assetUrl } from '../lib/assetUrl';
 
 export function PreferencesDrawer() {
-  const { drawerOpen, closeDrawer, avatarMode, setAvatarMode, showToast } = usePreferences();
+  const {
+    drawerOpen,
+    closeDrawer,
+    avatarMode,
+    setAvatarMode,
+    brandMarkMode,
+    setBrandMarkMode,
+    showToast,
+  } = usePreferences();
   const { theme, plate, setThemeWorld, setPlate } = useTheme();
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
 
   if (!drawerOpen) return null;
 
@@ -79,10 +87,10 @@ export function PreferencesDrawer() {
           </div>
         </div>
 
-        {/* Sanzo Wada Vol. 1 Plates */}
+        {/* Scenic Regions & Sanzo Wada Vol. 1 Plates */}
         <div className="drawer-section">
           <div className="drawer-section-title">
-            {t({ vi: 'Tổ hợp màu Sanzo Wada Vol. 1', en: 'Sanzo Wada Vol. 1 Plates' })}
+            {t({ vi: 'Vùng đất & Tổ hợp Sanzo Wada Vol. 1', en: 'Regions & Sanzo Wada Vol. 1 Plates' })}
           </div>
           <div className="plate-grid-mini">
             {SANZO_PLATES.map((p) => (
@@ -93,19 +101,56 @@ export function PreferencesDrawer() {
                 aria-pressed={theme === 'sanzo-wada' && plate === p.id}
                 onClick={(e) => setPlate(p.id, pickOrigin(e))}
               >
-                <div className="plate-bars" aria-hidden="true">
-                  {p.swatches.map((s) => (
-                    <span key={s.name} style={{ backgroundColor: s.hex }} />
-                  ))}
-                </div>
-                <span className="mono" style={{ fontSize: '0.78rem', fontWeight: 600 }}>
-                  No. {p.combinationNumber}
+                {p.backdropSrc ? (
+                  <img
+                    src={p.backdropSrc}
+                    alt=""
+                    width={160}
+                    height={56}
+                    className="plate-option-photo"
+                  />
+                ) : (
+                  <div className="plate-bars" aria-hidden="true">
+                    {p.swatches.map((s) => (
+                      <span key={s.name} style={{ backgroundColor: s.hex }} />
+                    ))}
+                  </div>
+                )}
+                <span style={{ fontSize: '0.82rem', fontWeight: 700 }}>
+                  {lang === 'vi' ? p.regionLabelVi : p.regionLabelEn}
                 </span>
-                <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
-                  {p.swatches[1].name}
+                <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                  Vol. 1 #{p.combinationNumber}
                 </span>
               </button>
             ))}
+          </div>
+        </div>
+
+        {/* Navbar Brand Emblem Choice (My Portrait vs Active Region Photo) */}
+        <div className="drawer-section">
+          <div className="drawer-section-title">
+            {t({ vi: 'Ảnh biểu tượng góc trái Navbar', en: 'Navbar Brand Emblem' })}
+          </div>
+          <div className="segmented" style={{ width: '100%' }}>
+            <button
+              type="button"
+              className="segmented-btn"
+              style={{ flex: 1 }}
+              aria-pressed={brandMarkMode === 'avatar'}
+              onClick={() => setBrandMarkMode('avatar')}
+            >
+              {t({ vi: 'Ảnh của tôi', en: 'My Avatar' })}
+            </button>
+            <button
+              type="button"
+              className="segmented-btn"
+              style={{ flex: 1 }}
+              aria-pressed={brandMarkMode === 'region'}
+              onClick={() => setBrandMarkMode('region')}
+            >
+              {t({ vi: 'Ảnh vùng đất', en: 'Region Photo' })}
+            </button>
           </div>
         </div>
 

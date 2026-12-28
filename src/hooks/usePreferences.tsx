@@ -9,11 +9,14 @@ import {
 } from 'react';
 
 export type AvatarMode = 'portrait' | 'elaina';
+export type BrandMarkMode = 'avatar' | 'region';
 
 interface PreferencesContextValue {
   avatarMode: AvatarMode;
   setAvatarMode: (mode: AvatarMode) => void;
   toggleAvatarMode: () => void;
+  brandMarkMode: BrandMarkMode;
+  setBrandMarkMode: (mode: BrandMarkMode) => void;
   drawerOpen: boolean;
   openDrawer: () => void;
   closeDrawer: () => void;
@@ -23,6 +26,7 @@ interface PreferencesContextValue {
 
 const PreferencesContext = createContext<PreferencesContextValue | null>(null);
 const STORAGE_AVATAR = 'pbt_avatar_mode';
+const STORAGE_BRAND_MARK = 'pbt_brand_mark';
 
 function readInitialAvatarMode(): AvatarMode {
   try {
@@ -34,8 +38,19 @@ function readInitialAvatarMode(): AvatarMode {
   return 'portrait';
 }
 
+function readInitialBrandMarkMode(): BrandMarkMode {
+  try {
+    const saved = localStorage.getItem(STORAGE_BRAND_MARK);
+    if (saved === 'region' || saved === 'avatar') return saved;
+  } catch {
+    // Ignore
+  }
+  return 'avatar';
+}
+
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [avatarMode, setAvatarModeState] = useState<AvatarMode>(readInitialAvatarMode);
+  const [brandMarkMode, setBrandMarkModeState] = useState<BrandMarkMode>(readInitialBrandMarkMode);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<number | null>(null);
@@ -52,6 +67,15 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     setAvatarModeState(mode);
     try {
       localStorage.setItem(STORAGE_AVATAR, mode);
+    } catch {
+      // Ignore
+    }
+  }, []);
+
+  const setBrandMarkMode = useCallback((mode: BrandMarkMode) => {
+    setBrandMarkModeState(mode);
+    try {
+      localStorage.setItem(STORAGE_BRAND_MARK, mode);
     } catch {
       // Ignore
     }
@@ -84,6 +108,8 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
         avatarMode,
         setAvatarMode,
         toggleAvatarMode,
+        brandMarkMode,
+        setBrandMarkMode,
         drawerOpen,
         openDrawer,
         closeDrawer,
