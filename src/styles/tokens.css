@@ -1,6 +1,7 @@
 /* ============================================================================
    DUAL-WORLD DESIGN TOKENS
-   World 1: Atmospheric Regions × Sanzo Wada Vol. 1 (Mediterranean / Alpine / Kyoto / Sumi)
+   World 1: 4 Real-World Regions × Sanzo Wada Vol. 1
+            (Santorini · Zermatt · Arashiyama Kyoto · Kirkjufell Iceland)
    World 2: Bad Apple!! — Achromatic Monochrome & Figure–Ground Optical Illusion
    Motion System: Cloudflare Radar 2026 Year in Review Native Motion Tokens
    ============================================================================ */
@@ -48,23 +49,22 @@
 }
 
 /* ----------------------------------------------------------------------------
-   WORLD 1 (DEFAULT): MEDITERRANEAN COAST — SANZO WADA VOL. 1 #131
-   Sunlit Limestone (#F6F3EC) · Aegean Sea Cerulean (#1D7486) · Terracotta (#BF5A34)
-   Zero coarse flat corporate blue — natural sea mineral & sunlit stone harmony
+   REGION 1 (DEFAULT): SANTORINI · OIA — SANZO WADA VOL. 1 #131
+   Aegean Sea Blue (#1A6F82) · Warm Limestone (#F6F3EC) · Amber Terracotta (#C56330)
    ---------------------------------------------------------------------------- */
 html[data-theme='sanzo-wada'] {
   color-scheme: light;
   --bg-base: #eef2f1;
   --bg-atmosphere: linear-gradient(
     180deg,
-    rgba(241, 246, 247, 0.56) 0%,
-    rgba(246, 245, 240, 0.66) 42%,
-    rgba(242, 245, 244, 0.72) 100%
+    rgba(241, 246, 247, 0.62) 0%,
+    rgba(246, 245, 240, 0.74) 45%,
+    rgba(242, 245, 244, 0.8) 100%
   );
-  --nav-bg: rgba(246, 247, 244, 0.78);
-  --bg-elevated: rgba(252, 251, 248, 0.78);
-  --bg-surface: rgba(232, 241, 243, 0.76);
-  --bg-surface-hover: rgba(218, 233, 237, 0.9);
+  --nav-bg: rgba(246, 247, 244, 0.8);
+  --bg-elevated: rgba(252, 251, 248, 0.82);
+  --bg-surface: rgba(232, 241, 243, 0.78);
+  --bg-surface-hover: rgba(218, 233, 237, 0.92);
   --bg-code: #0f2c36;
 
   --text-primary: #102d38;
@@ -75,9 +75,9 @@ html[data-theme='sanzo-wada'] {
 
   --accent-1: #1a6f82;
   --accent-1-soft: rgba(26, 111, 130, 0.12);
-  --accent-2: #bf5a34;
-  --accent-2-soft: rgba(191, 90, 52, 0.13);
-  --accent-3: #8ebad2;
+  --accent-2: #c56330;
+  --accent-2-soft: rgba(197, 99, 48, 0.13);
+  --accent-3: #7cb3c9;
 
   --border-subtle: rgba(16, 45, 56, 0.13);
   --border-strong: rgba(16, 45, 56, 0.27);
@@ -85,14 +85,13 @@ html[data-theme='sanzo-wada'] {
   --selection-bg: #1a6f82;
   --selection-fg: #ffffff;
 
-  /* Hero Scenic Telemetry Overlay Tokens */
-  --canvas-bg-top: rgba(15, 74, 92, 0.52);
-  --canvas-bg-mid: rgba(29, 108, 128, 0.36);
-  --canvas-bg-bottom: rgba(14, 42, 52, 0.5);
-  --canvas-dot: rgba(251, 250, 246, 0.38);
+  --canvas-bg-top: rgba(12, 62, 78, 0.56);
+  --canvas-bg-mid: rgba(24, 96, 114, 0.36);
+  --canvas-bg-bottom: rgba(14, 42, 54, 0.56);
+  --canvas-dot: rgba(251, 250, 246, 0.36);
   --canvas-primary: #faf7f0;
   --canvas-secondary: #b9e0dc;
-  --canvas-warm: #e47145;
+  --canvas-warm: #e67c44;
   --canvas-text: #102d38;
 
   --backdrop-opacity: 0.92;
@@ -101,22 +100,22 @@ html[data-theme='sanzo-wada'] {
 }
 
 /* ----------------------------------------------------------------------------
-   REGION 2: ALPINE SNOW PEAK — SANZO WADA VOL. 1 #139
-   Crisp Glacial Ice Blue (#326989) · Pure Snowfield (#F3F7FB) · Pine Slate (#112636)
+   REGION 2: ZERMATT · MATTERHORN — SANZO WADA VOL. 1 #139
+   Swiss Glacial Blue (#326989) · Riffelsee Snow (#F3F7FB) · Alpine Bronze (#A8683C)
    ---------------------------------------------------------------------------- */
-html[data-theme='sanzo-wada'][data-plate='alpine'] {
+html[data-theme='sanzo-wada'][data-plate='zermatt'] {
   color-scheme: light;
   --bg-base: #eef4f9;
   --bg-atmosphere: linear-gradient(
     180deg,
-    rgba(239, 246, 252, 0.52) 0%,
-    rgba(243, 248, 252, 0.64) 45%,
-    rgba(237, 244, 250, 0.72) 100%
+    rgba(241, 247, 252, 0.6) 0%,
+    rgba(244, 248, 252, 0.72) 45%,
+    rgba(238, 244, 250, 0.8) 100%
   );
-  --nav-bg: rgba(244, 248, 252, 0.78);
-  --bg-elevated: rgba(251, 253, 255, 0.78);
-  --bg-surface: rgba(226, 238, 248, 0.76);
-  --bg-surface-hover: rgba(210, 228, 242, 0.9);
+  --nav-bg: rgba(244, 248, 252, 0.8);
+  --bg-elevated: rgba(251, 253, 255, 0.82);
+  --bg-surface: rgba(226, 238, 248, 0.78);
+  --bg-surface-hover: rgba(210, 228, 242, 0.92);
   --bg-code: #112636;
 
   --text-primary: #112636;
@@ -127,9 +126,9 @@ html[data-theme='sanzo-wada'][data-plate='alpine'] {
 
   --accent-1: #326989;
   --accent-1-soft: rgba(50, 105, 137, 0.12);
-  --accent-2: #a8643c;
-  --accent-2-soft: rgba(168, 100, 60, 0.13);
-  --accent-3: #6c9db8;
+  --accent-2: #a8683c;
+  --accent-2-soft: rgba(168, 104, 60, 0.13);
+  --accent-3: #94b4ca;
 
   --border-subtle: rgba(17, 38, 54, 0.13);
   --border-strong: rgba(17, 38, 54, 0.28);
@@ -137,10 +136,10 @@ html[data-theme='sanzo-wada'][data-plate='alpine'] {
   --selection-bg: #326989;
   --selection-fg: #ffffff;
 
-  --canvas-bg-top: rgba(22, 56, 80, 0.5);
-  --canvas-bg-mid: rgba(54, 102, 134, 0.34);
-  --canvas-bg-bottom: rgba(17, 38, 54, 0.48);
-  --canvas-dot: rgba(245, 250, 255, 0.38);
+  --canvas-bg-top: rgba(20, 52, 74, 0.56);
+  --canvas-bg-mid: rgba(50, 96, 126, 0.34);
+  --canvas-bg-bottom: rgba(17, 38, 54, 0.56);
+  --canvas-dot: rgba(245, 250, 255, 0.36);
   --canvas-primary: #ffffff;
   --canvas-secondary: #c5e0f0;
   --canvas-warm: #df8b5c;
@@ -151,7 +150,107 @@ html[data-theme='sanzo-wada'][data-plate='alpine'] {
 }
 
 /* ----------------------------------------------------------------------------
-   PLATE 3: KYOTO IVORY PAPER — SANZO WADA VOL. 1 #190 (PURE PRINT)
+   REGION 3: ARASHIYAMA · KYOTO — SANZO WADA VOL. 1 #188/#318
+   Bamboo Jade (#275E4B) · Rainette Mist (#85A37B) · Washi Ivory (#F4F5EE) · Torii (#C34B2D)
+   ---------------------------------------------------------------------------- */
+html[data-theme='sanzo-wada'][data-plate='kyoto'] {
+  color-scheme: light;
+  --bg-base: #eef2ec;
+  --bg-atmosphere: linear-gradient(
+    180deg,
+    rgba(241, 245, 238, 0.64) 0%,
+    rgba(244, 245, 238, 0.76) 45%,
+    rgba(238, 242, 235, 0.84) 100%
+  );
+  --nav-bg: rgba(244, 246, 240, 0.82);
+  --bg-elevated: rgba(251, 252, 247, 0.84);
+  --bg-surface: rgba(229, 237, 226, 0.8);
+  --bg-surface-hover: rgba(213, 227, 209, 0.92);
+  --bg-code: #122820;
+
+  --text-primary: #142b22;
+  --text-secondary: #335245;
+  --text-muted: #527063;
+  --text-on-accent: #ffffff;
+  --text-on-accent-2: #ffffff;
+
+  --accent-1: #275e4b;
+  --accent-1-soft: rgba(39, 94, 75, 0.12);
+  --accent-2: #c34b2d;
+  --accent-2-soft: rgba(195, 75, 45, 0.13);
+  --accent-3: #85a37b;
+
+  --border-subtle: rgba(20, 43, 34, 0.13);
+  --border-strong: rgba(20, 43, 34, 0.28);
+  --focus-ring: #275e4b;
+  --selection-bg: #275e4b;
+  --selection-fg: #ffffff;
+
+  --canvas-bg-top: rgba(15, 44, 34, 0.6);
+  --canvas-bg-mid: rgba(35, 82, 63, 0.36);
+  --canvas-bg-bottom: rgba(14, 36, 28, 0.58);
+  --canvas-dot: rgba(244, 245, 238, 0.36);
+  --canvas-primary: #f7f7f0;
+  --canvas-secondary: #c2dec0;
+  --canvas-warm: #e46b4b;
+  --canvas-text: #142b22;
+
+  --backdrop-opacity: 0.9;
+  --backdrop-blur: 18px;
+}
+
+/* ----------------------------------------------------------------------------
+   REGION 4: KIRKJUFELL · ICELAND AURORA — SANZO WADA VOL. 1 #340/#207
+   Nordic Basalt Night (#101720) · Aurora Sea Green (#55BD96) · Twilight Rose (#C79EB2)
+   ---------------------------------------------------------------------------- */
+html[data-theme='sanzo-wada'][data-plate='kirkjufell'] {
+  color-scheme: dark;
+  --bg-base: #101720;
+  --bg-atmosphere: linear-gradient(
+    180deg,
+    rgba(16, 23, 32, 0.58) 0%,
+    rgba(16, 23, 32, 0.72) 48%,
+    rgba(13, 19, 27, 0.84) 100%
+  );
+  --nav-bg: rgba(16, 23, 32, 0.78);
+  --bg-elevated: rgba(22, 31, 43, 0.76);
+  --bg-surface: rgba(31, 44, 60, 0.76);
+  --bg-surface-hover: rgba(41, 58, 78, 0.88);
+  --bg-code: #0a1017;
+
+  --text-primary: #eef4f7;
+  --text-secondary: #c0cfd8;
+  --text-muted: #8ea2b0;
+  --text-on-accent: #091d17;
+  --text-on-accent-2: #12171e;
+
+  --accent-1: #55bd96;
+  --accent-1-soft: rgba(85, 189, 150, 0.16);
+  --accent-2: #c79eb2;
+  --accent-2-soft: rgba(199, 158, 178, 0.18);
+  --accent-3: #89b9c8;
+
+  --border-subtle: rgba(180, 205, 194, 0.16);
+  --border-strong: rgba(180, 205, 194, 0.34);
+  --focus-ring: #55bd96;
+  --selection-bg: #55bd96;
+  --selection-fg: #091d17;
+
+  --canvas-bg-top: rgba(12, 19, 28, 0.56);
+  --canvas-bg-mid: rgba(20, 34, 46, 0.32);
+  --canvas-bg-bottom: rgba(10, 16, 24, 0.62);
+  --canvas-dot: rgba(234, 241, 245, 0.28);
+  --canvas-primary: #eef4f7;
+  --canvas-secondary: #75d4b0;
+  --canvas-warm: #dfb5ca;
+  --canvas-text: #101720;
+
+  --backdrop-opacity: 0.94;
+  --backdrop-blur: 16px;
+}
+
+/* ----------------------------------------------------------------------------
+   PLATE 5: KYOTO IVORY PAPER — SANZO WADA VOL. 1 #190 (PURE PRINT)
    ---------------------------------------------------------------------------- */
 html[data-theme='sanzo-wada'][data-plate='190'] {
   color-scheme: light;
@@ -195,7 +294,7 @@ html[data-theme='sanzo-wada'][data-plate='190'] {
 }
 
 /* ----------------------------------------------------------------------------
-   PLATE 4: SUMI CHARCOAL NIGHT — SANZO WADA VOL. 1 #216 (OPTIONAL DARK)
+   PLATE 6: SUMI CHARCOAL NIGHT — SANZO WADA VOL. 1 #216 (PURE DARK)
    ---------------------------------------------------------------------------- */
 html[data-theme='sanzo-wada'][data-plate='216'] {
   color-scheme: dark;

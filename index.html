@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="vi" data-theme="sanzo-wada" data-plate="mediterranean" data-opening="true">
+<html lang="vi" data-theme="sanzo-wada" data-plate="santorini" data-opening="true">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#eef3f3" />
+    <meta name="theme-color" content="#eef2f1" />
     <link id="app-favicon" rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta
       name="description"
@@ -32,6 +32,9 @@
       }
       html[data-theme="bad-apple"] #opening-veil {
         background: #000000;
+      }
+      html[data-theme="sanzo-wada"][data-plate="kirkjufell"] #opening-veil {
+        background: #101720;
       }
       html[data-theme="sanzo-wada"][data-plate="216"] #opening-veil {
         background: #111314;
@@ -78,12 +81,12 @@
       (function () {
         try {
           var theme = localStorage.getItem('pbt_theme');
-          var plate = localStorage.getItem('pbt_plate_v3');
+          var plate = localStorage.getItem('pbt_plate_v4');
           var lang = localStorage.getItem('pbt_lang');
           if (theme === 'bad-apple' || theme === 'sanzo-wada') {
             document.documentElement.dataset.theme = theme;
           }
-          if (plate && ['mediterranean', 'alpine', '190', '216'].indexOf(plate) !== -1) {
+          if (plate && ['santorini', 'zermatt', 'kyoto', 'kirkjufell', '190', '216'].indexOf(plate) !== -1) {
             document.documentElement.dataset.plate = plate;
           }
           if (lang === 'en' || lang === 'vi') {

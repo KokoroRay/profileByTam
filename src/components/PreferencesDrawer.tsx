@@ -119,8 +119,8 @@ export function PreferencesDrawer() {
                 <span style={{ fontSize: '0.82rem', fontWeight: 700 }}>
                   {lang === 'vi' ? p.regionLabelVi : p.regionLabelEn}
                 </span>
-                <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                  Vol. 1 #{p.combinationNumber}
+                <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                  {lang === 'vi' ? p.subtitleVi : p.subtitleEn}
                 </span>
               </button>
             ))}

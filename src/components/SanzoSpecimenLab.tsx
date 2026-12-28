@@ -43,8 +43,8 @@ export function SanzoSpecimenLab() {
             </h3>
             <p className="section-desc">
               {t({
-                vi: 'Chọn vùng đất yêu thích (Địa Trung Hải, Núi Tuyết Lạnh Giá, Giấy Kyoto hoặc Đêm Sumi) — toàn bộ nền mờ phong cảnh, ánh sáng và bộ màu Sanzo Wada Vol. 1 sẽ chuyển đổi đồng bộ.',
-                en: 'Select a region (Mediterranean Coast, Alpine Snow, Kyoto Paper, or Sumi Night) to transition the blurred scenic atmosphere and Sanzo Wada Vol. 1 pigments together.',
+                vi: 'Chọn vùng đất yêu thích (Santorini · Địa Trung Hải, Zermatt · Matterhorn, Arashiyama · Kyoto, Kirkjufell · Iceland, hoặc ấn bản thuần màu) — toàn bộ nền ảnh thực tế mờ phía sau, ánh sáng, favicon và bảng màu Sanzo Wada Vol. 1 sẽ chuyển đổi đồng bộ.',
+                en: 'Select any landscape (Santorini, Zermatt Matterhorn, Arashiyama Kyoto, Kirkjufell Iceland, or pure print plates) to transition the real blurred photographic backdrop, favicon, and Sanzo Wada Vol. 1 pigments together.',
               })}
             </p>
           </div>
@@ -65,7 +65,7 @@ export function SanzoSpecimenLab() {
                 {item.backdropSrc && (
                   <img
                     src={item.backdropSrc}
-                    alt={lang === 'vi' ? item.regionLabelVi : item.regionLabelEn}
+                    alt={`${lang === 'vi' ? item.regionLabelVi : item.regionLabelEn} — ${lang === 'vi' ? item.subtitleVi : item.subtitleEn}`}
                     width={480}
                     height={140}
                     loading="lazy"
@@ -73,11 +73,16 @@ export function SanzoSpecimenLab() {
                   />
                 )}
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', width: '100%' }}>
-                  <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.02rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                    {lang === 'vi' ? item.regionLabelVi : item.regionLabelEn}
-                  </span>
-                  <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', width: '100%', gap: 8 }}>
+                  <div>
+                    <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.04rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                      {lang === 'vi' ? item.regionLabelVi : item.regionLabelEn}
+                    </div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: 2 }}>
+                      {lang === 'vi' ? item.subtitleVi : item.subtitleEn}
+                    </div>
+                  </div>
+                  <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
                     Vol. 1 #{item.combinationNumber} · {item.mode === 'light' ? 'Day' : 'Night'}
                   </span>
                 </div>
@@ -104,6 +109,12 @@ export function SanzoSpecimenLab() {
                     </div>
                   ))}
                 </div>
+
+                {item.photoCredit && (
+                  <span className="mono" style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: 2 }}>
+                    {item.photoCredit}
+                  </span>
+                )}
               </button>
             );
           })}

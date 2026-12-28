@@ -14,7 +14,7 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 const STORAGE_THEME = 'pbt_theme';
-const STORAGE_PLATE = 'pbt_plate_v3';
+const STORAGE_PLATE = 'pbt_plate_v4';
 
 function readInitialTheme(): ThemeWorld {
   try {
@@ -29,25 +29,27 @@ function readInitialTheme(): ThemeWorld {
 function readInitialPlate(): SanzoPlateId {
   try {
     const saved = localStorage.getItem(STORAGE_PLATE);
-    if (saved && ['mediterranean', 'alpine', '190', '216'].includes(saved)) {
+    if (saved && ['santorini', 'zermatt', 'kyoto', 'kirkjufell', '190', '216'].includes(saved)) {
       return saved as SanzoPlateId;
     }
   } catch {
     // Ignore storage errors
   }
-  return 'mediterranean';
+  return 'santorini';
 }
 
 const FAVICON_PALETTES: Record<
   ThemeWorld | SanzoPlateId,
   { bg: string; wave: string; beacon: string }
 > = {
-  mediterranean: { bg: '#1A6F82', wave: '#F6F3EC', beacon: '#BF5A34' },
-  alpine: { bg: '#326989', wave: '#F3F7FB', beacon: '#9BBBD0' },
+  santorini: { bg: '#1A6F82', wave: '#F6F3EC', beacon: '#C56330' },
+  zermatt: { bg: '#326989', wave: '#F3F7FB', beacon: '#A8683C' },
+  kyoto: { bg: '#275E4B', wave: '#F4F5EE', beacon: '#C34B2D' },
+  kirkjufell: { bg: '#101720', wave: '#55BD96', beacon: '#C79EB2' },
   '190': { bg: '#141516', wave: '#F4EFE2', beacon: '#D96629' },
   '216': { bg: '#111314', wave: '#489B6E', beacon: '#EB5324' },
   'bad-apple': { bg: '#000000', wave: '#FFFFFF', beacon: '#FFFFFF' },
-  'sanzo-wada': { bg: '#1A6F82', wave: '#F6F3EC', beacon: '#BF5A34' },
+  'sanzo-wada': { bg: '#1A6F82', wave: '#F6F3EC', beacon: '#C56330' },
 };
 
 function buildFaviconDataUri(theme: ThemeWorld, plate: SanzoPlateId): string {

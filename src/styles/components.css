@@ -147,7 +147,7 @@ html[data-theme='bad-apple'] .world-dock-btn[aria-pressed='true'] {
   border-color: #ffffff;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 1120px) {
   .world-dock-label {
     display: none;
   }
