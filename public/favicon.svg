@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="tile">
+      <rect width="64" height="64" rx="14" />
+    </clipPath>
+    <clipPath id="wave">
+      <path d="M0 36 Q20 27 36 35 T64 31 L64 64 L0 64 Z" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <!-- Dominant Sky / World Ground -->
+    <rect width="64" height="64" fill="#1A6F82" />
+    <!-- Upper Half of Eclipse Circle -->
+    <circle cx="29" cy="34" r="15" fill="#F6F3EC" />
+    <!-- Lower Horizon Wave -->
+    <path d="M0 36 Q20 27 36 35 T64 31 L64 64 L0 64 Z" fill="#F6F3EC" />
+    <!-- Inverted Lower Half of Eclipse Circle (Figure-Ground Illusion) -->
+    <circle cx="29" cy="34" r="15" fill="#1A6F82" clip-path="url(#wave)" />
+    <!-- Sun / Telemetry Beacon Accent -->
+    <circle cx="48" cy="17" r="6" fill="#BF5A34" />
+  </g>
+</svg>

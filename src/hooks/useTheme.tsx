@@ -38,6 +38,36 @@ function readInitialPlate(): SanzoPlateId {
   return 'mediterranean';
 }
 
+const FAVICON_PALETTES: Record<
+  ThemeWorld | SanzoPlateId,
+  { bg: string; wave: string; beacon: string }
+> = {
+  mediterranean: { bg: '#1A6F82', wave: '#F6F3EC', beacon: '#BF5A34' },
+  alpine: { bg: '#326989', wave: '#F3F7FB', beacon: '#9BBBD0' },
+  '190': { bg: '#141516', wave: '#F4EFE2', beacon: '#D96629' },
+  '216': { bg: '#111314', wave: '#489B6E', beacon: '#EB5324' },
+  'bad-apple': { bg: '#000000', wave: '#FFFFFF', beacon: '#FFFFFF' },
+  'sanzo-wada': { bg: '#1A6F82', wave: '#F6F3EC', beacon: '#BF5A34' },
+};
+
+function buildFaviconDataUri(theme: ThemeWorld, plate: SanzoPlateId): string {
+  const pal = theme === 'bad-apple' ? FAVICON_PALETTES['bad-apple'] : FAVICON_PALETTES[plate];
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">` +
+    `<defs>` +
+    `<clipPath id="t"><rect width="64" height="64" rx="14"/></clipPath>` +
+    `<clipPath id="w"><path d="M0 36 Q20 27 36 35 T64 31 L64 64 L0 64 Z"/></clipPath>` +
+    `</defs>` +
+    `<g clip-path="url(#t)">` +
+    `<rect width="64" height="64" fill="${pal.bg}"/>` +
+    `<circle cx="29" cy="34" r="15" fill="${pal.wave}"/>` +
+    `<path d="M0 36 Q20 27 36 35 T64 31 L64 64 L0 64 Z" fill="${pal.wave}"/>` +
+    `<circle cx="29" cy="34" r="15" fill="${pal.bg}" clip-path="url(#w)"/>` +
+    `<circle cx="48" cy="17" r="6" fill="${pal.beacon}"/>` +
+    `</g></svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
 function applyDomTheme(theme: ThemeWorld, plate: SanzoPlateId) {
   const root = document.documentElement;
   root.dataset.theme = theme;
@@ -47,6 +77,16 @@ function applyDomTheme(theme: ThemeWorld, plate: SanzoPlateId) {
   if (meta) {
     meta.setAttribute('content', theme === 'bad-apple' ? '#000000' : getSanzoPlate(plate).themeColor);
   }
+
+  let link = document.querySelector<HTMLLinkElement>('link#app-favicon, link[rel="icon"]');
+  if (!link) {
+    link = document.createElement('link');
+    link.id = 'app-favicon';
+    link.rel = 'icon';
+    link.type = 'image/svg+xml';
+    document.head.appendChild(link);
+  }
+  link.href = buildFaviconDataUri(theme, plate);
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
