@@ -1,0 +1,242 @@
+/* ============================================================================
+   CLOUDFLARE RADAR-INSPIRED NATIVE ANIMATIONS & COMPONENT STYLES
+   ============================================================================ */
+
+/* Scroll Entrance (Visible by default; subtle authored glide when armed) */
+[data-reveal='armed'] {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+[data-reveal='in'] {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--dur-in) var(--ease-out),
+    transform var(--dur-in) var(--ease-out);
+  transition-delay: calc(var(--stagger-i, 0) * var(--stagger-step));
+}
+
+/* SVG Data Packet Flow (Architecture Diagrams & Chapter Mini-Visuals) */
+@keyframes packet-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.svg-flow {
+  stroke-dasharray: 5 7;
+  animation: packet-flow 1.8s linear infinite;
+}
+
+.svg-flow-slow {
+  stroke-dasharray: 6 10;
+  animation: packet-flow 3.2s linear infinite;
+}
+
+.svg-flow-paused {
+  animation-play-state: paused;
+}
+
+/* Horizontal Bar Reveal (Skills & Metrics, scaleX with 25ms stagger) */
+@keyframes bar-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.bar-fill {
+  transform-origin: left center;
+  animation: bar-grow-x 580ms var(--ease-crisp) both;
+  animation-delay: calc(120ms + var(--bar-i, 0) * var(--stagger-bar));
+}
+
+/* Pop Dot Animation (Quadrant Plot) */
+@keyframes dot-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.dot-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dot-pop 420ms var(--ease-crisp) both;
+  animation-delay: calc(var(--dot-i, 0) * 35ms);
+}
+
+/* Subtle Scroll Cue Bob */
+@keyframes scroll-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.scroll-bob {
+  animation: scroll-bob 1.8s ease-in-out infinite;
+}
+
+/* Chapter Card Mini-Animations */
+@keyframes mini-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes mini-orbit {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+.mini-pulse {
+  animation: mini-pulse 2.4s ease-in-out infinite;
+}
+
+/* Hover Surface Rule (Child carries subtle shift, hit target stays stationary) */
+.interactive-row {
+  position: relative;
+  transition: background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.interactive-row .row-shift {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.interactive-row:hover .row-shift {
+  transform: translateX(4px);
+}
+
+html[data-theme='bad-apple'] .interactive-row:hover,
+html[data-theme='bad-apple'] .interactive-row[data-active='true'] {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+html[data-theme='bad-apple'] .interactive-row:hover *,
+html[data-theme='bad-apple'] .interactive-row[data-active='true'] * {
+  color: #000000;
+  border-color: rgba(0, 0, 0, 0.35);
+}
+
+/* Cloudflare-style CSS Grid Split Expansion Board (/projects) */
+.split-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0fr);
+  column-gap: 0px;
+  align-items: start;
+  transition: grid-template-columns var(--dur-expand) var(--ease-expand),
+    column-gap var(--dur-expand) var(--ease-expand);
+}
+
+.split-board[data-open='true'] {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  column-gap: 28px;
+}
+
+.split-board-preview {
+  overflow: hidden;
+  min-width: 0;
+}
+
+.split-board-preview-inner {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 380ms var(--ease-out) 160ms,
+    transform 380ms var(--ease-out) 160ms;
+}
+
+.split-board[data-open='true'] .split-board-preview-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 960px) {
+  .split-board,
+  .split-board[data-open='true'] {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    row-gap: 24px;
+  }
+  .split-board[data-open='false'] .split-board-preview {
+    display: none;
+  }
+}
+
+/* Toast Notification */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.toast-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  z-index: 900;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-1);
+  color: var(--text-on-accent);
+  border: var(--border-width) solid var(--border-strong);
+  font-size: 0.86rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  animation: toast-in 260ms var(--ease-out) both;
+}
+
+/* Reduced Motion Overrides */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal='armed'],
+  [data-reveal='in'] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .svg-flow,
+  .svg-flow-slow,
+  .bar-fill,
+  .dot-pop,
+  .scroll-bob,
+  .mini-pulse {
+    animation: none !important;
+  }
+
+  .interactive-row:hover .row-shift {
+    transform: none !important;
+  }
+}

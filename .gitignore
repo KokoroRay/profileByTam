@@ -1,0 +1,33 @@
+# AI Agent Skills & Local Tooling (Security / Private)
+.agent/
+.agents/
+.codex/
+.impeccable/
+.claude/
+.taste-skill/
+skills-lock.json
+design-system/
+
+# Dependencies & Build
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs & Editor
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

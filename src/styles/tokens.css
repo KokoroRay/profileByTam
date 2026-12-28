@@ -1,0 +1,370 @@
+/* ============================================================================
+   DUAL-WORLD DESIGN TOKENS
+   World 1: Sanzo Wada — A Dictionary of Color Combinations Vol. 1 (1933–1934)
+   World 2: Bad Apple!! — Achromatic Monochrome & Figure–Ground Optical Illusion
+   Motion System: Cloudflare Radar 2026 Year in Review Native Motion Tokens
+   ============================================================================ */
+
+:root {
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Cloudflare Radar Motion Tokens (Weighted Cubic-Bezier, Zero Spring Jitter) */
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-tab: 250ms;
+  --dur-medium: 320ms;
+  --dur-slow: 450ms;
+  --dur-expand: 600ms;
+  --dur-wipe: 650ms;
+  --dur-in: 700ms;
+  --dur-flip: 750ms;
+  --dur-switch: 900ms;
+  --stagger-step: 60ms;
+  --stagger-bar: 25ms;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-crisp: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --ease-tab: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-expand: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-flip: cubic-bezier(0.65, 0, 0.25, 1);
+  --ease-vt: cubic-bezier(0.2, 0, 0, 1);
+  --ease-switch: cubic-bezier(0.45, 0, 0.25, 1);
+
+  /* Layout Rhythm */
+  --container-max: 1180px;
+  --nav-height: 68px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+
+  /* View Transition wipe origin (updated dynamically on theme click) */
+  --vt-x: 50vw;
+  --vt-y: 34px;
+}
+
+/* ----------------------------------------------------------------------------
+   WORLD 1: SANZO WADA VOL. 1 — DEFAULT PLATE #155
+   Deep Indigo (#051230) · Jasper Red (#EB5324) · Benzol Green (#00978D)
+   ---------------------------------------------------------------------------- */
+html[data-theme='sanzo-wada'] {
+  color-scheme: dark;
+  --bg-base: #051230;
+  --bg-elevated: #0a1b42;
+  --bg-surface: #0f2454;
+  --bg-surface-hover: #152e69;
+  --bg-code: #030b20;
+
+  --text-primary: #f5f1e6;
+  --text-secondary: #bcc8e0;
+  --text-muted: #8497bd;
+  --text-on-accent: #ffffff;
+  --text-on-accent-2: #031514;
+
+  --accent-1: #eb5324;
+  --accent-1-soft: rgba(235, 83, 36, 0.16);
+  --accent-2: #00978d;
+  --accent-2-soft: rgba(0, 151, 141, 0.16);
+  --accent-3: #f5f1e6;
+
+  --border-subtle: rgba(188, 200, 224, 0.16);
+  --border-strong: rgba(188, 200, 224, 0.34);
+  --focus-ring: #eb5324;
+  --selection-bg: #eb5324;
+  --selection-fg: #ffffff;
+
+  --canvas-dot: rgba(188, 200, 224, 0.14);
+  --canvas-primary: #eb5324;
+  --canvas-secondary: #00978d;
+  --canvas-text: #f5f1e6;
+  --elevation-shadow: none;
+}
+
+/* Plate #211: Deep Indigo (#051230) · Apricot Orange (#F68C50) · Olive Yellow (#A6A159) */
+html[data-theme='sanzo-wada'][data-plate='211'] {
+  color-scheme: dark;
+  --bg-base: #051230;
+  --bg-elevated: #0a1a40;
+  --bg-surface: #102350;
+  --bg-surface-hover: #172f66;
+  --bg-code: #030b20;
+
+  --text-primary: #f6f2e9;
+  --text-secondary: #c2cbe0;
+  --text-muted: #8a99bc;
+  --text-on-accent: #051230;
+  --text-on-accent-2: #051230;
+
+  --accent-1: #f68c50;
+  --accent-1-soft: rgba(246, 140, 80, 0.16);
+  --accent-2: #a6a159;
+  --accent-2-soft: rgba(166, 161, 89, 0.18);
+  --accent-3: #f6f2e9;
+
+  --border-subtle: rgba(194, 203, 224, 0.16);
+  --border-strong: rgba(194, 203, 224, 0.34);
+  --focus-ring: #f68c50;
+  --selection-bg: #f68c50;
+  --selection-fg: #051230;
+
+  --canvas-dot: rgba(194, 203, 224, 0.14);
+  --canvas-primary: #f68c50;
+  --canvas-secondary: #a6a159;
+  --canvas-text: #f6f2e9;
+}
+
+/* Plate #139: Deep Indigo (#051230) · Salvia Blue (#97ACC8) · Neutral Gray (#A2B0AD) */
+html[data-theme='sanzo-wada'][data-plate='139'] {
+  color-scheme: dark;
+  --bg-base: #051230;
+  --bg-elevated: #0a1c42;
+  --bg-surface: #102654;
+  --bg-surface-hover: #17326b;
+  --bg-code: #030a1e;
+
+  --text-primary: #f0f4f8;
+  --text-secondary: #c0cfe0;
+  --text-muted: #8ea3be;
+  --text-on-accent: #051230;
+  --text-on-accent-2: #051230;
+
+  --accent-1: #97acc8;
+  --accent-1-soft: rgba(151, 172, 200, 0.18);
+  --accent-2: #a2b0ad;
+  --accent-2-soft: rgba(162, 176, 173, 0.18);
+  --accent-3: #f0f4f8;
+
+  --border-subtle: rgba(151, 172, 200, 0.2);
+  --border-strong: rgba(151, 172, 200, 0.4);
+  --focus-ring: #97acc8;
+  --selection-bg: #97acc8;
+  --selection-fg: #051230;
+
+  --canvas-dot: rgba(151, 172, 200, 0.16);
+  --canvas-primary: #97acc8;
+  --canvas-secondary: #a2b0ad;
+  --canvas-text: #f0f4f8;
+}
+
+/* Plate #232: Deep Indigo (#051230) · Carmine (#CC1236) · Pinkish Cinnamon (#EEB480) */
+html[data-theme='sanzo-wada'][data-plate='232'] {
+  color-scheme: dark;
+  --bg-base: #051230;
+  --bg-elevated: #0b1a40;
+  --bg-surface: #122352;
+  --bg-surface-hover: #192f69;
+  --bg-code: #030a1e;
+
+  --text-primary: #faf3ec;
+  --text-secondary: #cfd5e3;
+  --text-muted: #93a0be;
+  --text-on-accent: #ffffff;
+  --text-on-accent-2: #051230;
+
+  --accent-1: #e0294c;
+  --accent-1-soft: rgba(204, 18, 54, 0.22);
+  --accent-2: #eeb480;
+  --accent-2-soft: rgba(238, 180, 128, 0.18);
+  --accent-3: #faf3ec;
+
+  --border-subtle: rgba(238, 180, 128, 0.18);
+  --border-strong: rgba(238, 180, 128, 0.36);
+  --focus-ring: #eeb480;
+  --selection-bg: #cc1236;
+  --selection-fg: #ffffff;
+
+  --canvas-dot: rgba(238, 180, 128, 0.15);
+  --canvas-primary: #e0294c;
+  --canvas-secondary: #eeb480;
+  --canvas-text: #faf3ec;
+}
+
+/* Plate #241 (Light Shōwa Paper): Pale Lemon Yellow (#FFEFAE) · Dark Medici Blue (#547076) · Red Orange (#DD4027) · Isabella Color (#C5A56E) */
+html[data-theme='sanzo-wada'][data-plate='241'] {
+  color-scheme: light;
+  --bg-base: #f7f1d9;
+  --bg-elevated: #fcf8e8;
+  --bg-surface: #efe6c2;
+  --bg-surface-hover: #e7dba9;
+  --bg-code: #1d2d30;
+
+  --text-primary: #1a2a2e;
+  --text-secondary: #344c52;
+  --text-muted: #4b656b;
+  --text-on-accent: #ffffff;
+  --text-on-accent-2: #ffffff;
+
+  --accent-1: #dd4027;
+  --accent-1-soft: rgba(221, 64, 39, 0.12);
+  --accent-2: #547076;
+  --accent-2-soft: rgba(84, 112, 118, 0.14);
+  --accent-3: #c5a56e;
+
+  --border-subtle: rgba(84, 112, 118, 0.24);
+  --border-strong: rgba(84, 112, 118, 0.5);
+  --focus-ring: #dd4027;
+  --selection-bg: #dd4027;
+  --selection-fg: #ffffff;
+
+  --canvas-dot: rgba(84, 112, 118, 0.2);
+  --canvas-primary: #dd4027;
+  --canvas-secondary: #547076;
+  --canvas-text: #1a2a2e;
+}
+
+/* Plate #340: Black (#000000) · Peach Red (#F15A30) · Sea Green (#00B49B) · Neutral Gray (#A2B0AD) */
+html[data-theme='sanzo-wada'][data-plate='340'] {
+  color-scheme: dark;
+  --bg-base: #060708;
+  --bg-elevated: #101315;
+  --bg-surface: #171b1e;
+  --bg-surface-hover: #21272b;
+  --bg-code: #000000;
+
+  --text-primary: #f5f5f2;
+  --text-secondary: #bcc6c4;
+  --text-muted: #8b9996;
+  --text-on-accent: #ffffff;
+  --text-on-accent-2: #001c18;
+
+  --accent-1: #f15a30;
+  --accent-1-soft: rgba(241, 90, 48, 0.16);
+  --accent-2: #00b49b;
+  --accent-2-soft: rgba(0, 180, 155, 0.16);
+  --accent-3: #a2b0ad;
+
+  --border-subtle: rgba(162, 176, 173, 0.2);
+  --border-strong: rgba(162, 176, 173, 0.42);
+  --focus-ring: #f15a30;
+  --selection-bg: #f15a30;
+  --selection-fg: #ffffff;
+
+  --canvas-dot: rgba(162, 176, 173, 0.16);
+  --canvas-primary: #f15a30;
+  --canvas-secondary: #00b49b;
+  --canvas-text: #f5f5f2;
+}
+
+/* ----------------------------------------------------------------------------
+   WORLD 2: BAD APPLE!! — ACHROMATIC MONOCHROME & FIGURE–GROUND ILLUSION
+   Strict Binary Ink (#000000) & Paper (#FFFFFF), Hard Geometric Edges
+   ---------------------------------------------------------------------------- */
+html[data-theme='bad-apple'] {
+  color-scheme: dark;
+  --bg-base: #000000;
+  --bg-elevated: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-surface-hover: #ffffff;
+  --bg-code: #000000;
+
+  --text-primary: #ffffff;
+  --text-secondary: #e2e2e2;
+  --text-muted: #a6a6a6;
+  --text-on-accent: #000000;
+  --text-on-accent-2: #000000;
+
+  --accent-1: #ffffff;
+  --accent-1-soft: rgba(255, 255, 255, 0.12);
+  --accent-2: #ffffff;
+  --accent-2-soft: rgba(255, 255, 255, 0.08);
+  --accent-3: #ffffff;
+
+  --border-subtle: rgba(255, 255, 255, 0.32);
+  --border-strong: #ffffff;
+  --focus-ring: #ffffff;
+  --selection-bg: #ffffff;
+  --selection-fg: #000000;
+
+  --radius-sm: 0px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --border-width: 1.5px;
+
+  --canvas-dot: rgba(255, 255, 255, 0.25);
+  --canvas-primary: #ffffff;
+  --canvas-secondary: #000000;
+  --canvas-text: #ffffff;
+  --elevation-shadow: none;
+}
+
+/* ----------------------------------------------------------------------------
+   VIEW TRANSITIONS API:
+   1. Circular Silhouette Clip-Path Wipe (Theme Switch)
+   2. Editorial Crossfade (Multi-Page Route Switch)
+   ---------------------------------------------------------------------------- */
+html[data-vt-kind='theme']::view-transition-old(root),
+html[data-vt-kind='theme']::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-vt-kind='theme']::view-transition-old(root) {
+  z-index: 1;
+}
+
+html[data-vt-kind='theme']::view-transition-new(root) {
+  z-index: 9999;
+  animation: vt-circle-wipe var(--dur-wipe) var(--ease-flip) both;
+}
+
+@keyframes vt-circle-wipe {
+  from {
+    clip-path: circle(0px at var(--vt-x) var(--vt-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--vt-x) var(--vt-y));
+  }
+}
+
+html[data-vt-kind='route']::view-transition-old(root) {
+  animation: vt-fade-out 220ms var(--ease-vt) both;
+}
+
+html[data-vt-kind='route']::view-transition-new(root) {
+  animation: vt-fade-in 320ms var(--ease-out) both;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Comprehensive Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-tab: 1ms;
+    --dur-medium: 1ms;
+    --dur-slow: 1ms;
+    --dur-expand: 1ms;
+    --dur-wipe: 1ms;
+    --dur-in: 1ms;
+    --dur-flip: 1ms;
+    --dur-switch: 1ms;
+    --stagger-step: 0ms;
+    --stagger-bar: 0ms;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 1ms !important;
+  }
+}
