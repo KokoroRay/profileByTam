@@ -5,6 +5,7 @@ import { getProjectBySlug, PROJECTS } from '../data/projects';
 import { useI18n } from '../hooks/useI18n';
 import { useViewTransitionNavigate } from '../hooks/useMotion';
 import { ArchitectureDiagram } from '../components/ArchitectureDiagram';
+import { BenchmarkPanel } from '../components/BenchmarkPanel';
 
 export function ProjectDetailPage() {
   const { slug = '' } = useParams();
@@ -112,6 +113,13 @@ export function ProjectDetailPage() {
         </section>
       )}
 
+      {/* Production k6 Load Test & Resource Telemetry */}
+      {project.benchmark && (
+        <div style={{ marginBottom: 48 }}>
+          <BenchmarkPanel benchmark={project.benchmark} />
+        </div>
+      )}
+
       {/* Detailed Engineering Highlights + Architectural Decisions */}
       <section className="detail-two-col">
         <div>
@@ -162,6 +170,49 @@ export function ProjectDetailPage() {
           </div>
         </div>
       </section>
+
+      {/* Post-Defense AI Upgrades / Architectural Evolution Phases */}
+      {project.upgrades && project.upgrades.length > 0 && (
+        <section className="section-block">
+          <div className="section-head">
+            <div>
+              <h2>
+                {project.upgradesHeading
+                  ? t(project.upgradesHeading)
+                  : t({ vi: 'Nâng cấp & Giai đoạn Nổi bật', en: 'Key Upgrades & Evolution Phases' })}
+              </h2>
+              {project.upgradesSubtitle && (
+                <p className="section-desc">{t(project.upgradesSubtitle)}</p>
+              )}
+            </div>
+          </div>
+
+          <div className="upgrades-grid">
+            {project.upgrades.map((mod) => (
+              <article key={mod.title.en} className="upgrade-card">
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <span className="mono upgrade-badge">{mod.badge}</span>
+                  <h3 style={{ fontSize: '1.12rem' }}>{t(mod.title)}</h3>
+                  <p style={{ fontSize: '0.9rem', lineHeight: 1.6 }}>{t(mod.summary)}</p>
+                  <ul className="bullet-list" style={{ fontSize: '0.88rem', lineHeight: 1.58, marginTop: 4 }}>
+                    {mod.details.map((d, i) => (
+                      <li key={i}>{t(d)}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 14 }}>
+                  {mod.tags.map((tag) => (
+                    <span key={tag} className="chip">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Previous / Next Case Study Navigation */}
       <nav className="detail-pager" aria-label={t({ vi: 'Điều hướng dự án', en: 'Project navigation' })}>

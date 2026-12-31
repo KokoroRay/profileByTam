@@ -90,8 +90,8 @@ export function JourneyPage() {
         <h1>{t({ vi: 'Hành trình, Kinh nghiệm & Chứng chỉ', en: 'Journey, Experience & Credentials' })}</h1>
         <p className="page-lead">
           {t({
-            vi: 'Từ những dòng code nền tảng tại Đại học FPT Cần Thơ đến kỳ thực tập AWS Cloud tại Rikkeisoft HCM, chứng chỉ AWS DVA-C02 và đồ án tốt nghiệp FHub.',
-            en: 'From computer science foundations at FPT University Can Tho to AWS cloud engineering at Rikkeisoft HCM, AWS DVA-C02 certification, and FHub capstone delivery.',
+            vi: 'Từ những dòng code nền tảng tại Đại học FPT Cần Thơ đến dự án ChillStore, kỳ thực tập AWS Cloud tại Rikkeisoft HCM, chứng chỉ AWS DVA-C02, hệ sinh thái BioPestControl K3s và đồ án tốt nghiệp FHub.',
+            en: 'From software engineering foundations at FPT University Can Tho to ChillStore, AWS cloud engineering at Rikkeisoft HCM, AWS DVA-C02 certification, BioPestControl K3s microservices, and FHub capstone delivery.',
           })}
         </p>
       </header>
@@ -238,12 +238,6 @@ export function JourneyPage() {
             <h2 style={{ fontSize: '1.24rem' }}>{t({ vi: 'Học vấn & Ngoại ngữ', en: 'Education & Languages' })}</h2>
             <p style={{ fontSize: '0.92rem', marginTop: 6, color: 'var(--text-primary)', fontWeight: 600 }}>
               {t(PROFILE.university)}
-            </p>
-            <p style={{ fontSize: '0.86rem', marginTop: 4 }}>
-              {t({
-                vi: 'Học phần trọng tâm: Cấu trúc dữ liệu & Giải thuật, Kiến trúc hệ thống, Lập trình hướng đối tượng, Thiết kế Cơ sở dữ liệu.',
-                en: 'Core coursework: Data Structures & Algorithms, System Architecture, Object-Oriented Programming, Database Design.',
-              })}
             </p>
           </div>
 

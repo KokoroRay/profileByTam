@@ -31,7 +31,7 @@ export function SkillsPage() {
     searchParams.get('view') === 'proficiency' ? 'proficiency' : 'domain';
 
   const { containerRef, captureBeforeChange } = useFlipGroup(viewMode);
-  const [selectedSkillId, setSelectedSkillId] = useState<string>(SKILLS[3].id); // AWS DVA-C02 default
+  const [selectedSkillId, setSelectedSkillId] = useState<string>('aws'); // AWS DVA-C02 default
 
   // Quadrant focus & auto-cycle (Cloudflare Radar Model usage style, interruptible + pauseable)
   const [activeZone, setActiveZone] = useState<QuadrantZone>('core-production');
@@ -337,7 +337,7 @@ export function SkillsPage() {
                         fontFamily="var(--font-mono)"
                         fontWeight={isSelected ? '700' : '500'}
                       >
-                        {skill.name.split(' ')[0]}
+                        {skill.name.split(' ')[0].replace(/,$/, '')}
                       </text>
                     )}
                   </g>

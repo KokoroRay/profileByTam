@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ExternalLink, X } from 'lucide-react';
 import {
   OTHER_REPOS,
+  OUTSOURCE_PROJECTS,
   PROJECT_CATEGORIES,
   PROJECTS,
   type ProjectCategory,
@@ -197,6 +198,80 @@ export function ProjectsPage() {
               </div>
             )}
           </div>
+        </div>
+      </section>
+
+      {/* Dedicated Outsource & Client Projects */}
+      <section className="section-block" aria-label={t({ vi: 'Dự án Outsource thực tế', en: 'Outsource Projects' })}>
+        <div className="section-head">
+          <div>
+            <h2>{t({ vi: 'Dự án Outsource Thực tế', en: 'Outsource Projects' })}</h2>
+            <p className="section-desc">
+              {t({
+                vi: 'Các sản phẩm web phát triển độc lập hoặc theo đơn đặt hàng bên ngoài, triển khai chạy thực tế kèm mã nguồn công khai.',
+                en: 'Client and external web systems delivered to live production with public repositories.',
+              })}
+            </p>
+          </div>
+        </div>
+
+        <div className="outsource-grid">
+          {OUTSOURCE_PROJECTS.map((item) => (
+            <article key={item.id} className="outsource-card">
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
+                  <h3 style={{ fontSize: '1.18rem' }}>{item.name}</h3>
+                  <span className="mono" style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                    {item.period}
+                  </span>
+                </div>
+                <div style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--accent-1)' }}>
+                  {t(item.role)}
+                </div>
+                <p style={{ fontSize: '0.9rem', lineHeight: 1.6 }}>{t(item.summary)}</p>
+                <ul className="bullet-list" style={{ fontSize: '0.87rem', lineHeight: 1.56, marginTop: 4 }}>
+                  {item.highlights.map((hl, idx) => (
+                    <li key={idx}>{t(hl)}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 14 }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                  {item.techStack.map((tech) => (
+                    <span key={tech} className="chip">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                  {item.liveHref && (
+                    <a
+                      href={item.liveHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-primary"
+                      style={{ padding: '8px 15px', fontSize: '0.84rem' }}
+                    >
+                      <span>{t({ vi: 'Mở Live Demo', en: 'Open Live Demo' })}</span>
+                      <ExternalLink size={14} aria-hidden="true" />
+                    </a>
+                  )}
+                  <a
+                    href={item.repoHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-secondary"
+                    style={{ padding: '8px 15px', fontSize: '0.84rem' }}
+                  >
+                    <span>GitHub</span>
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 

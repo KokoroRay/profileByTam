@@ -37,7 +37,7 @@ interface AnimatedTile {
   arcAmp: number;
 }
 
-const TELEMETRY_TOKENS = ['K3S', 'AWS', 'ECS', 'GO', '.NET', 'KAFKA', 'SQS', 'PG16', 'DVA', 'LXC', 'CDN', 'S3'];
+const TELEMETRY_TOKENS = ['K8S', 'K3S', 'AWS', 'ECS', 'GO', '.NET', 'KAFKA', 'RAG', 'PG16', 'DVA', 'LXC', 'K6'];
 
 // Crisp 5-row bitmap glyphs for both "RAY 26" and live "HH:MM:SS" clock
 const GLYPH_MAP: Record<string, string[]> = {

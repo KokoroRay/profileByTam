@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useI18n, type Bilingual } from '../hooks/useI18n';
 import { useViewTransitionNavigate } from '../hooks/useMotion';
+import { OUTSOURCE_PROJECTS, PROJECTS } from '../data/projects';
 
 interface ChapterDef {
   to: string;
@@ -19,10 +20,13 @@ const CHAPTERS: ChapterDef[] = [
     spanWide: true,
     title: { vi: 'Dự án & Kiến trúc Hệ thống', en: 'Projects & System Architectures' },
     description: {
-      vi: 'Khám phá FHub (10 microservices trên K3s + Proxmox VE), hệ thống AWS LMS tại Rikkeisoft HCM, Ansible IaC SOC Local và các dự án mã nguồn mở kèm sơ đồ SVG tương tác.',
-      en: 'Inspect FHub (10 microservices on K3s + Proxmox VE), Rikkeisoft HCM AWS LMS, native Ansible SOC automation, and open-source tools with interactive SVG topologies.',
+      vi: 'Khám phá FHub (8 microservices trên Kubernetes + Proxmox VE & AI RAG), LMS Rikkeisoft trên AWS Multi-AZ, BioPestControl (K3s + HPA), OrchaWeb (AWS Serverless Go) và các dự án outsource kèm sơ đồ SVG tương tác.',
+      en: 'Inspect FHub (8 microservices on Kubernetes + Proxmox VE & AI RAG), Rikkeisoft AWS Multi-AZ LMS, BioPestControl (K3s + HPA), OrchaWeb (AWS Serverless Go), and outsource projects with interactive SVG topologies.',
     },
-    cta: { vi: 'Xem 5 dự án chính', en: 'Inspect 5 case studies' },
+    cta: {
+      vi: `Xem ${PROJECTS.length} dự án chính & ${OUTSOURCE_PROJECTS.length} outsource`,
+      en: `Inspect ${PROJECTS.length} case studies & ${OUTSOURCE_PROJECTS.length} outsource`,
+    },
     kind: 'projects',
   },
   {
@@ -40,8 +44,8 @@ const CHAPTERS: ChapterDef[] = [
     to: '/journey',
     title: { vi: 'Hành trình & Chứng chỉ', en: 'Journey & Credentials' },
     description: {
-      vi: 'Timeline tương tác từ 2022 đến 2026: Đại học FPT, Rikkeisoft HCM OJT và chứng chỉ AWS Certified Developer – Associate.',
-      en: 'Interactive 2022–2026 timeline scrubber spanning FPT University, Rikkeisoft HCM OJT, and AWS Certified Developer – Associate.',
+      vi: 'Timeline tương tác 6 mốc từ 2022 đến 12/2026: Đại học FPT, ChillStore, Rikkeisoft HCM, AWS DVA-C02, BioPestControl K3s và FHub.',
+      en: 'Interactive 6-stop timeline from 2022 to Dec 2026: FPT University, ChillStore, Rikkeisoft HCM, AWS DVA-C02, BioPestControl K3s, and FHub.',
     },
     cta: { vi: 'Xem dòng thời gian', en: 'Explore timeline' },
     kind: 'journey',

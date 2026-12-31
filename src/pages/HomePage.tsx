@@ -23,7 +23,7 @@ export function HomePage() {
     navigate(to);
   };
 
-  const featuredProjects = PROJECTS.slice(0, 3);
+  const featuredProjects = PROJECTS.slice(0, 4);
   const userAvatarSrc =
     avatarMode === 'elaina'
       ? assetUrl('assets/avatar-elaina.png')
@@ -99,6 +99,16 @@ export function HomePage() {
                 <ExternalLink size={12} aria-hidden="true" />
               </a>
               <a
+                href={PROFILE.fhubOpsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="chip"
+                style={{ textDecoration: 'none' }}
+              >
+                <span>ops.fhub.com.vn</span>
+                <ExternalLink size={12} aria-hidden="true" />
+              </a>
+              <a
                 href="https://github.com/KokoroRay"
                 target="_blank"
                 rel="noreferrer"
@@ -156,8 +166,8 @@ export function HomePage() {
             <h2>{t({ vi: 'Hệ thống trọng điểm', en: 'Flagship Systems' })}</h2>
             <p className="section-desc">
               {t({
-                vi: 'Các sản phẩm và hạ tầng tiêu biểu từ giai đoạn thực tập OJT đến đồ án tốt nghiệp.',
-                en: 'Production systems and cloud automation built across OJT internship and graduation work.',
+                vi: '4 hệ thống trọng điểm xuyên suốt các mảng Kubernetes/AI RAG, AWS Enterprise Multi-AZ, K3s Microservices và AWS Serverless Go.',
+                en: 'Four flagship systems spanning Kubernetes/AI RAG, AWS Enterprise Multi-AZ, K3s Microservices, and AWS Serverless Go.',
               })}
             </p>
           </div>

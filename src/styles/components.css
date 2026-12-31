@@ -336,6 +336,45 @@ html[data-theme='bad-apple'] .lang-switch:hover {
 }
 
 @media (max-width: 520px) {
+  .site-nav-inner {
+    gap: 8px;
+  }
+  .brand-mark {
+    gap: 7px;
+    font-size: 0.88rem;
+  }
+  .brand-avatar {
+    width: 28px;
+    height: 28px;
+  }
+  .nav-controls {
+    gap: 5px;
+  }
+  .world-dock {
+    gap: 2px;
+    padding: 2px;
+  }
+  .world-dock-btn {
+    padding: 2px;
+  }
+  .world-dock-btn[aria-pressed='true'] {
+    padding: 2px;
+  }
+  .region-pill-thumb,
+  .theme-swatch-preview {
+    width: 18px;
+    height: 18px;
+  }
+  .lang-switch {
+    min-width: 34px;
+    height: 32px;
+    padding-inline: 6px;
+    font-size: 0.72rem;
+  }
+  .nav-menu-btn {
+    width: 34px;
+    height: 34px;
+  }
   .theme-switch-label {
     display: none;
   }

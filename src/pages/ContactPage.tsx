@@ -134,18 +134,30 @@ export function ContactPage() {
             <div className="channel-row">
               <div>
                 <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-                  {t({ vi: 'Dự án tiêu biểu', en: 'Flagship Live Portal' })}
+                  {t({ vi: 'Hệ thống FHub Live', en: 'Flagship Live Portals' })}
                 </div>
-                <a
-                  href={PROFILE.fhubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mono"
-                  style={{ fontSize: '0.92rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 6 }}
-                >
-                  <span>fhub.com.vn</span>
-                  <ExternalLink size={13} aria-hidden="true" />
-                </a>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 16px', marginTop: 2 }}>
+                  <a
+                    href={PROFILE.fhubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mono"
+                    style={{ fontSize: '0.92rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                  >
+                    <span>fhub.com.vn</span>
+                    <ExternalLink size={13} aria-hidden="true" />
+                  </a>
+                  <a
+                    href={PROFILE.fhubOpsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mono"
+                    style={{ fontSize: '0.92rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                  >
+                    <span>ops.fhub.com.vn</span>
+                    <ExternalLink size={13} aria-hidden="true" />
+                  </a>
+                </div>
               </div>
             </div>
           </div>

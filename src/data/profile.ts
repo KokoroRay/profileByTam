@@ -32,8 +32,8 @@ export const PROFILE = {
     en: 'Engineering resilient backend systems and automated cloud infrastructure.',
   },
   subheadline: {
-    vi: 'Sinh viên năm cuối ngành Kỹ thuật Phần mềm tại Đại học FPT Cần Thơ, sở hữu chứng chỉ AWS Certified Developer – Associate. Tập trung vào kiến trúc microservices, Kubernetes (K3s), CI/CD zero-downtime và quan sát hệ thống.',
-    en: 'Final-year Software Engineering student at FPT University Can Tho and AWS Certified Developer – Associate. Focused on polyglot microservices, Kubernetes (K3s), zero-downtime CI/CD, and cloud observability.',
+    vi: 'Kỹ sư Phần mềm tốt nghiệp tại Đại học FPT Cần Thơ, sở hữu chứng chỉ AWS Certified Developer – Associate. Tập trung vào microservices đa ngôn ngữ (.NET 10, Go, Spring Boot), Kubernetes (K8s, K3s), AWS Multi-AZ & Serverless, CI/CD zero-downtime và hệ thống AI/RAG production.',
+    en: 'Software Engineering graduate from FPT University Can Tho and AWS Certified Developer – Associate. Focused on polyglot microservices (.NET 10, Go, Spring Boot), Kubernetes (K8s, K3s), AWS Multi-AZ & Serverless, zero-downtime CI/CD, and production AI/RAG systems.',
   },
   tagline: '“Powered by passion, funded by your job offers.”',
   location: {
@@ -41,22 +41,23 @@ export const PROFILE = {
     en: 'Binh Thuy, Can Tho · Ca Mau, Vietnam',
   },
   university: {
-    vi: 'Đại học FPT Cần Thơ · Kỹ thuật Phần mềm (2022 – Hiện tại)',
-    en: 'FPT University Can Tho · Software Engineering (2022 – Present)',
+    vi: 'Đại học FPT Cần Thơ · Kỹ thuật Phần mềm (2022 – 2026)',
+    en: 'FPT University Can Tho · Software Engineering (2022 – 2026)',
   },
   email: 'tamnguyen.engineer.work@gmail.com',
   phone: '0933561709',
   phoneDisplay: '0933 561 709',
   website: 'https://kokororay.io.vn',
   fhubUrl: 'https://fhub.com.vn',
+  fhubOpsUrl: 'https://ops.fhub.com.vn',
   objectives: {
     shortTerm: {
       vi: 'Áp dụng tư duy Backend vững chắc và nền tảng kiến trúc Cloud để thiết kế, xây dựng những hệ thống có khả năng mở rộng và chịu tải ổn định.',
       en: 'Apply solid backend engineering and cloud architecture fundamentals to design and build scalable, resilient production systems.',
     },
     longTerm: {
-      vi: 'Phát triển thành Kỹ sư DevOps chuyên nghiệp, làm chủ tự động hóa hạ tầng (IaC), đường ống CI/CD và tối ưu toàn diện vòng đời phát triển phần mềm.',
-      en: 'Advance into a professional DevOps Engineer mastering Infrastructure as Code, CI/CD automation, and end-to-end software delivery optimization.',
+      vi: 'Phát triển thành Kỹ sư DevOps chuyên nghiệp, làm chủ tự động hóa hạ tầng, đường ống CI/CD, khả năng quan sát hệ thống và tối ưu toàn diện vòng đời phát triển phần mềm.',
+      en: 'Advance into a professional DevOps Engineer mastering infrastructure automation, CI/CD pipelines, production observability, and end-to-end software delivery.',
     },
   },
   languages: [
@@ -136,16 +137,16 @@ export const PROFILE = {
   snapshots: [
     {
       id: 'microservices',
-      value: '10',
+      value: '8',
       label: { vi: 'Microservices đa ngôn ngữ', en: 'Polyglot Microservices' },
-      detail: { vi: 'K3s trên Proxmox VE · Dự án FHub', en: 'K3s on Proxmox VE · FHub Capstone' },
+      detail: { vi: '9 K8s workloads trên Proxmox VE · FHub', en: '9 K8s workloads on Proxmox VE · FHub' },
       route: '/projects/fhub',
     },
     {
       id: 'aws-apis',
-      value: '20+',
-      label: { vi: 'REST API & AWS Serverless', en: 'REST APIs & AWS Pipelines' },
-      detail: { vi: 'ECS Fargate · Lambda · SQS · Rikkeisoft OJT', en: 'ECS Fargate · Lambda · SQS · Rikkeisoft OJT' },
+      value: '19+',
+      label: { vi: 'Chức năng LMS & AWS Multi-AZ', en: 'LMS Modules & AWS Multi-AZ' },
+      detail: { vi: '143 BE endpoints · ECS Fargate · MediaConvert', en: '143 BE endpoints · ECS Fargate · MediaConvert' },
       route: '/projects/lms-rikkei',
     },
     {
@@ -156,11 +157,11 @@ export const PROFILE = {
       route: '/journey',
     },
     {
-      id: 'repos',
-      value: '28',
-      label: { vi: 'Kho mã nguồn công khai', en: 'Public Repositories' },
-      detail: { vi: '2,350+ đóng góp · @KokoroRay', en: '2,350+ contributions · @KokoroRay' },
-      route: '/skills',
+      id: 'quality',
+      value: '2,707',
+      label: { vi: 'Test Cases (100% Pass) & k6', en: 'Automated Tests (100%) & k6' },
+      detail: { vi: '1,554 Unit · 1,153 System · 100-VU Load Test', en: '1,554 Unit · 1,153 System · 100-VU Load Test' },
+      route: '/projects/fhub',
     },
   ] as SnapshotMetric[],
 };

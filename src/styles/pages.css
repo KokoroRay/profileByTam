@@ -249,6 +249,13 @@ html[data-theme='bad-apple'] .snapshot-cell:hover * {
   gap: 16px;
 }
 
+.detail-pager .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.32;
+}
+
 @media (max-width: 860px) {
   .detail-meta-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -414,7 +421,7 @@ html[data-theme='bad-apple'] .snapshot-cell:hover * {
 
 .scrubber-stops {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
   margin-top: 14px;
 }
@@ -461,12 +468,21 @@ html[data-theme='bad-apple'] .snapshot-cell:hover * {
   gap: 22px;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 1040px) {
   .scrubber-stops {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+@media (max-width: 820px) {
   .cert-split {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .scrubber-stops {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -575,5 +591,178 @@ html[data-theme='bad-apple'] .snapshot-cell:hover * {
 @media (max-width: 860px) {
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* BENCHMARK PANEL (k6 Load Test & Pod Footprint) */
+.benchmark-panel {
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--border-strong);
+  background-color: var(--bg-elevated);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.benchmark-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.benchmark-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.benchmark-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.benchmark-stat-card {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border-subtle);
+  background-color: var(--bg-surface);
+}
+
+.pod-footprint-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border-subtle);
+  background-color: var(--bg-surface);
+}
+
+.pod-footprint-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pod-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pod-row {
+  display: grid;
+  grid-template-columns: minmax(170px, 240px) minmax(0, 1fr) 82px;
+  align-items: center;
+  gap: 14px;
+}
+
+.pod-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rca-callout {
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border-subtle);
+  border-left: 3px solid var(--accent-2);
+  background-color: var(--bg-surface);
+}
+
+html[data-theme='bad-apple'] .rca-callout {
+  border-left-color: #ffffff;
+  background-color: #000000;
+}
+
+/* POST-DEFENSE UPGRADES & EVOLUTION PHASES */
+.upgrades-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.upgrade-card {
+  padding: 22px;
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.upgrade-badge {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-1-soft);
+  color: var(--accent-1);
+  border: var(--border-width) solid var(--accent-1);
+}
+
+html[data-theme='bad-apple'] .upgrade-badge {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+/* OUTSOURCE PROJECTS SECTION */
+.outsource-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.outsource-card {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+.outsource-card:hover {
+  border-color: var(--accent-1);
+}
+
+@media (max-width: 900px) {
+  .benchmark-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .upgrades-grid,
+  .outsource-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .pod-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .pod-row > span:last-child {
+    text-align: left !important;
   }
 }

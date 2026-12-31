@@ -7,8 +7,8 @@ const PRINCIPLES = [
   {
     title: { vi: 'Hạ tầng có thể tái lập', en: 'Reproducible Infrastructure' },
     body: {
-      vi: 'Mọi cấu hình từ cụm K3s/Proxmox VE đến Ansible SOC đều được mã hóa thành mã nguồn, idempotent và tự động triển khai không gián đoạn.',
-      en: 'From K3s on Proxmox VE to native Ansible SOC playbooks, every environment stays versioned, idempotent, and zero-downtime deployable.',
+      vi: 'Mọi cấu hình từ cụm Kubernetes (K8s/K3s) trên Proxmox VE đến AWS SAM GitOps đều được mã hóa thành mã nguồn và tự động triển khai không gián đoạn.',
+      en: 'From Kubernetes (K8s/K3s) on Proxmox VE to AWS SAM GitOps templates, every environment stays versioned and zero-downtime deployable.',
     },
   },
   {
