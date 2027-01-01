@@ -39,7 +39,7 @@ interface AnimatedTile {
 
 const TELEMETRY_TOKENS = ['K8S', 'K3S', 'AWS', 'ECS', 'GO', '.NET', 'KAFKA', 'RAG', 'PG16', 'DVA', 'LXC', 'K6'];
 
-// Crisp 5-row bitmap glyphs for both "RAY 26" and live "HH:MM:SS" clock
+// Crisp 5-row bitmap glyphs for both "RAY 27" and live "HH:MM:SS" clock
 const GLYPH_MAP: Record<string, string[]> = {
   R: ['11110', '10001', '11110', '10010', '10001'],
   A: ['01110', '10001', '11111', '10001', '10001'],
@@ -90,7 +90,7 @@ function formatClock(date: Date): string {
   return `${hh}:${mm}:${ss}`;
 }
 
-const RAY_LAYOUT = buildGlyphLayout('RAY 26');
+const RAY_LAYOUT = buildGlyphLayout('RAY 27');
 const TOTAL_ROWS = 5;
 const TILE_POOL_SIZE = 104;
 
@@ -102,7 +102,7 @@ export function HeroCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const [paused, setPaused] = useState(false);
-  // Continuous morph dial: 0 = "RAY 26" identity, 1 = live "HH:MM:SS" clock
+  // Continuous morph dial: 0 = "RAY 27" identity, 1 = live "HH:MM:SS" clock
   const [morphSlider, setMorphSlider] = useState(0);
   const [clockLabel, setClockLabel] = useState(() => formatClock(new Date()));
 
@@ -116,7 +116,7 @@ export function HeroCanvas() {
   const clockLayoutRef = useRef(buildGlyphLayout(formatClock(new Date())));
   const lastSecRef = useRef(new Date().getSeconds());
 
-  // Persistent tile pool for fluid physics morphing between RAY 26 and HH:MM:SS
+  // Persistent tile pool for fluid physics morphing between RAY 27 and HH:MM:SS
   const tilePoolRef = useRef<AnimatedTile[]>(
     Array.from({ length: TILE_POOL_SIZE }, (_, i) => ({
       x: 0,
@@ -278,7 +278,7 @@ export function HeroCanvas() {
         }
       }
 
-      // Smooth parabolic tile morphing between "RAY 26" (m=0) and live "HH:MM:SS" (m=1)
+      // Smooth parabolic tile morphing between "RAY 27" (m=0) and live "HH:MM:SS" (m=1)
       const clockLayout = clockLayoutRef.current;
       const rayPts = RAY_LAYOUT.points;
       const clkPts = clockLayout.points;
@@ -450,7 +450,7 @@ export function HeroCanvas() {
       }
       ctx.restore();
 
-      // 3. Optical Shutter Split between "RAY · 2026" (left) and live "HH:MM:SS" (right)
+      // 3. Optical Shutter Split between "RAY · 2027" (left) and live "HH:MM:SS" (right)
       const splitX = width * (1 - m);
       const fontSize = Math.max(44, Math.min(110, Math.round(width * 0.12)));
       ctx.textAlign = 'center';
@@ -463,7 +463,7 @@ export function HeroCanvas() {
         ctx.rect(0, 0, splitX, height);
         ctx.clip();
         ctx.font = `800 ${fontSize}px "Bricolage Grotesque", sans-serif`;
-        ctx.fillText('RAY · 2026', cx, cy - 6);
+        ctx.fillText('RAY · 2027', cx, cy - 6);
         ctx.restore();
       }
 
@@ -577,7 +577,7 @@ export function HeroCanvas() {
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
-    // Clicking the stage fluidly morphs between RAY 26 and live HH:MM:SS + triggers impulse
+    // Clicking the stage fluidly morphs between RAY 27 and live HH:MM:SS + triggers impulse
     toggleDisplayMode();
 
     if (reduced) return;
@@ -629,8 +629,8 @@ export function HeroCanvas() {
         onPointerLeave={handlePointerLeave}
         onClick={handleCanvasClick}
         aria-label={t({
-          vi: 'Khung tương tác biến hình giữa RAY 26 và đồng hồ thời gian thực HH:MM:SS — nhấn vào khung hoặc kéo thanh khẩu độ để chuyển đổi',
-          en: 'Interactive canvas morphing between RAY 26 and live HH:MM:SS clock — click stage or drag aperture scrubber',
+          vi: 'Khung tương tác biến hình giữa RAY 27 và đồng hồ thời gian thực HH:MM:SS — nhấn vào khung hoặc kéo thanh khẩu độ để chuyển đổi',
+          en: 'Interactive canvas morphing between RAY 27 and live HH:MM:SS clock — click stage or drag aperture scrubber',
         })}
       />
 
@@ -640,8 +640,8 @@ export function HeroCanvas() {
           className="morph-scrubber-dock"
           role="group"
           aria-label={t({
-            vi: 'Thanh trượt chuyển đổi RAY 26 và đồng hồ thời gian thực',
-            en: 'Morph scrubber between RAY 26 and live clock',
+            vi: 'Thanh trượt chuyển đổi RAY 27 và đồng hồ thời gian thực',
+            en: 'Morph scrubber between RAY 27 and live clock',
           })}
         >
           <button
@@ -650,7 +650,7 @@ export function HeroCanvas() {
             data-active={!isClockActive ? 'true' : 'false'}
             onClick={() => snapToMode(0)}
           >
-            RAY 26
+            RAY 27
           </button>
 
           <input
@@ -661,8 +661,8 @@ export function HeroCanvas() {
             value={morphSlider}
             className="morph-range"
             aria-label={t({
-              vi: 'Kéo để biến hình giữa RAY 26 và đồng hồ HH:MM:SS',
-              en: 'Scrub morph between RAY 26 and live HH:MM:SS clock',
+              vi: 'Kéo để biến hình giữa RAY 27 và đồng hồ HH:MM:SS',
+              en: 'Scrub morph between RAY 27 and live HH:MM:SS clock',
             })}
             onPointerDown={() => {
               draggingRef.current = true;

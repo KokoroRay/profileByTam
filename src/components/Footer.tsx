@@ -66,7 +66,7 @@ export function Footer() {
 
         <div className="footer-bottom">
           <span>
-            © 2026 {PROFILE.fullName}.{' '}
+            © 2027 {PROFILE.fullName}.{' '}
             {theme === 'sanzo-wada'
               ? lang === 'vi'
                 ? `Bối cảnh: ${activePlate.regionLabelVi} · Sanzo Wada Vol. 1 #${activePlate.combinationNumber}.`
